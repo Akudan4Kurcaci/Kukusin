@@ -1,0 +1,3491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUKUS.CO — Artisan Dimsum UMKM</title>
+
+  <!-- Google Fonts: Editorial + Modern UI + Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bamboo: '#FAF5EC',
+            cream: '#FFFDF8',
+            sand: '#F0E6D6',
+            ink: '#1F1A17',
+            muted: '#6E6259',
+            chili: '#C43A27',
+            steamer: '#D89A2B',
+            pandan: '#2E6A4F'
+          },
+          fontFamily: {
+            editorial: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya Editorial Bambu & Kukusan Hangat */
+    body {
+      background-color: #FAF5EC;
+      color: #1F1A17;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image: radial-gradient(rgba(31, 26, 23, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .border-1\.5 {
+      border-width: 1.5px;
+    }
+
+    .card-editorial {
+      background-color: #FFFDF8;
+      border: 1.5px solid #1F1A17;
+      box-shadow: 3px 3px 0px #1F1A17;
+    }
+
+    .btn-editorial {
+      border: 1.5px solid #1F1A17;
+      box-shadow: 2.5px 2.5px 0px #1F1A17;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-editorial:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3.5px 3.5px 0px #1F1A17;
+    }
+
+    .btn-editorial:active:not(:disabled) {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0px #1F1A17;
+    }
+
+    .btn-editorial:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .input-editorial {
+      background-color: #FFFDF8;
+      border: 1.5px solid #1F1A17;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .input-editorial:focus {
+      outline: none;
+      box-shadow: 3px 3px 0px #D89A2B;
+    }
+
+    /* Scrollbar rapi untuk tab mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-steamer/30 selection:text-ink">
+
+  <!-- ==================== HEADER / NAVBAR RESMI ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b-1.5 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-bamboo border-1.5 border-ink shadow-[2px_2px_0px_#1F1A17] flex items-center justify-center shrink-0">
+          <!-- Ikon Kukusan Bambu SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <path d="M11 6C11 4.5 12 4 12 3" stroke="#C43A27" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 5C16 3.5 17 3 17 2" stroke="#C43A27" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 6C21 4.5 22 4 22 3" stroke="#C43A27" stroke-width="2" stroke-linecap="round"/>
+            <rect x="5" y="11" width="22" height="6" rx="2.5" fill="#D89A2B" stroke="#1F1A17" stroke-width="1.8"/>
+            <rect x="5" y="17" width="22" height="7" rx="2.5" fill="#F0C775" stroke="#1F1A17" stroke-width="1.8"/>
+            <path d="M8 24H24L22.5 27.5C22.2 28.4 21.4 29 20.4 29H11.6C10.6 29 9.8 28.4 9.5 27.5L8 24Z" fill="#D89A2B" stroke="#1F1A17" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-1.5">
+            <span class="font-editorial font-extrabold text-lg sm:text-xl tracking-tight text-ink">KUKUS.CO</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-pandan text-white border border-ink">UMKM</span>
+          </div>
+          <p class="text-[11px] text-muted leading-none mt-0.5 truncate">Artisan Dimsum Kukus Segar</p>
+        </div>
+      </div>
+
+      <!-- Kontrol Kanan: Status Cloud + Keranjang + Info Akun + Keluar -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Indikator Status Koneksi Cloud Firebase RTDB -->
+        <button id="cloud-status-btn" onclick="openCloudStatusModal()" title="Status koneksi & sinkronisasi Firebase RTDB" class="px-2.5 py-1.5 rounded-xl bg-bamboo border-1.5 border-ink text-[11px] font-mono font-bold flex items-center gap-1.5 hover:bg-sand transition">
+          <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-steamer animate-pulse"></span>
+          <span id="cloud-status-text" class="hidden sm:inline">Menghubungkan...</span>
+        </button>
+
+        <!-- Container Dinamis untuk Keranjang, Profil, & Tombol Keluar -->
+        <div id="header-account-controls" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+
+    <!-- Sub-Navigasi Khusus Pelanggan (Hanya muncul saat login sebagai Pelanggan) -->
+    <div id="customer-subnav" class="hidden border-t border-ink/15 bg-bamboo/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="customer-subnav-links"></div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dirender dinamis oleh JavaScript -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto border-t-1.5 border-ink bg-cream py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-editorial font-bold text-ink text-sm">KUKUS.CO</span>
+        <span>•</span>
+        <span>Jl. Kampus Bahu No. 18, Manado • Buka 10.00 – 22.00 WITA</span>
+      </div>
+      <div class="font-mono text-[11px] text-center sm:text-right">
+        Database Online (Firebase Realtime DB) • Siap Hosting GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL CONTAINER ==================== -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="if(event.target === this) closeModal()">
+    <div id="modal-box" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-cream border-1.5 border-ink shadow-[5px_5px_0px_#1F1A17]"></div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /* =========================================================================
+     * 1. KONSTANTA, KONFIGURASI FIREBASE RTDB & GENERATOR DATA AWAL (SEED DATA)
+     * ========================================================================= */
+    const STORAGE_KEY = 'kukus_co_umkm_v2';
+    const SESSION_STORAGE_KEY = 'kukus_co_session_v2';
+    const FIREBASE_RTDB_URL = 'https://kukus-b11c5-default-rtdb.asia-southeast1.firebasedatabase.app'.replace(/\/+$/, '');
+    const FIREBASE_DB_ENDPOINT = `${FIREBASE_RTDB_URL}/kukus_co_db.json`;
+
+    const DELIVERY_FEE = 8000;
+    const STUDENT_AUTO_DISCOUNT_PCT = 15; // Diskon otomatis 15% untuk mahasiswa terverifikasi
+
+    // Helper tanggal mundur agar laporan Harian/Mingguan/Bulanan langsung terisi realistis
+    function daysAgoIso(days, hoursOffset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() - days);
+      d.setHours(Math.max(9, Math.min(21, d.getHours() - hoursOffset)), Math.floor(Math.random() * 50), 0, 0);
+      return d.toISOString();
+    }
+
+    // Generator data awal UMKM Dimsum lengkap & konsisten
+    function createSeedData() {
+      return {
+        session: {
+          isLoggedIn: false,
+          role: null, // 'customer' | 'admin'
+          userId: null,
+          appliedVoucher: null
+        },
+        cart: [],
+        menus: [
+          {
+            id: 'MN-01',
+            name: 'Dimsum Ayam Original',
+            category: 'Dimsum Satuan',
+            price: 18000,
+            stock: 42,
+            popular: true,
+            svgKey: 'ayam',
+            description: 'Isi 4 pcs dimsum paha ayam fillet lembut dengan taburan wortel segar dan minyak wijen harum.',
+            variants: ['Ayam Original', 'Ayam Jamur', 'Ayam Pedas']
+          },
+          {
+            id: 'MN-02',
+            name: 'Dimsum Udang Rambutan',
+            category: 'Dimsum Satuan',
+            price: 22000,
+            stock: 28,
+            popular: true,
+            svgKey: 'udang',
+            description: 'Isi 4 pcs olahan udang kupas segar dibalut kulit pangsit renyah keemasan dengan isian juicy.',
+            variants: ['Udang Utuh', 'Udang Ayam Mix', 'Udang Bawang Putih']
+          },
+          {
+            id: 'MN-03',
+            name: 'Dimsum Mentai Torch',
+            category: 'Dimsum Satuan',
+            price: 25000,
+            stock: 24,
+            popular: true,
+            svgKey: 'mentai',
+            description: 'Isi 4 pcs dimsum kukus disiram saus mentai spesial dan dibakar torch hingga smoky lumer.',
+            variants: ['Mentai Original', 'Mentai Extra Pedas', 'Mentai Tobiko']
+          },
+          {
+            id: 'MN-04',
+            name: 'Dimsum Keju Lumer',
+            category: 'Dimsum Satuan',
+            price: 21000,
+            stock: 30,
+            popular: false,
+            svgKey: 'keju',
+            description: 'Isi 4 pcs dimsum ayam lembut dengan isian keju mozzarella & cheddar melted di dalamnya.',
+            variants: ['Keju Mozzarella', 'Keju Cheddar Creamy', 'Keju Mentai']
+          },
+          {
+            id: 'MN-05',
+            name: 'Dimsum Nori Jamur',
+            category: 'Dimsum Satuan',
+            price: 20000,
+            stock: 19,
+            popular: false,
+            svgKey: 'nori',
+            description: 'Isi 4 pcs dimsum balutan rumput laut nori Jepang dengan jamur shiitake aromatik.',
+            variants: ['Nori Ayam Jamur', 'Nori Udang', 'Nori Pedas']
+          },
+          {
+            id: 'PK-01',
+            name: 'Paket Hemat Kukus',
+            category: 'Paket Dimsum',
+            price: 28000,
+            stock: 20,
+            popular: true,
+            svgKey: 'paket_hemat',
+            description: 'Isi 6 pcs mix dimsum pilihan (Ayam, Udang, Keju) lengkap dengan chili oil dan saus kacang.',
+            variants: ['Mix Ayam & Udang', 'Mix Ayam & Keju', 'Mix Semua Varian']
+          },
+          {
+            id: 'PK-02',
+            name: 'Paket Mahasiswa',
+            category: 'Paket Dimsum',
+            price: 34000,
+            stock: 25,
+            popular: true,
+            svgKey: 'paket_mhs',
+            description: 'Favorit anak kampus! Isi 8 pcs dimsum mix + gratis 1 Es Teh Pandan segar & ekstra chili oil.',
+            variants: ['Mix Mentai & Ayam', 'Mix Keju & Udang', 'Full Pedas Kampus']
+          },
+          {
+            id: 'PK-03',
+            name: 'Paket Keluarga Besar',
+            category: 'Paket Dimsum',
+            price: 82000,
+            stock: 12,
+            popular: false,
+            svgKey: 'paket_keluarga',
+            description: 'Platter kukusan bambu isi 20 pcs lengkap 5 varian (Ayam, Udang, Mentai, Keju, Nori) + 3 macam saus.',
+            variants: ['Platter 5 Varian Komplit', 'Platter Favorit Mentai', 'Platter Tanpa Pedas']
+          }
+        ],
+        customers: [
+          {
+            id: 'CST-01',
+            name: 'Nadia Putri',
+            email: 'nadia.putri@unsrat.ac.id',
+            phone: '0812-4455-8891',
+            password: '123',
+            isStudent: true,
+            campus: 'Universitas Sam Ratulangi',
+            nim: '220211060114',
+            joinedAt: daysAgoIso(18)
+          },
+          {
+            id: 'CST-02',
+            name: 'Bima Pratama',
+            email: 'bima.pratama@gmail.com',
+            phone: '0852-9910-2231',
+            password: '123',
+            isStudent: false,
+            campus: '',
+            nim: '',
+            joinedAt: daysAgoIso(12)
+          },
+          {
+            id: 'CST-03',
+            name: 'Siti Rahmawati',
+            email: 'siti.rahma@unima.ac.id',
+            phone: '0821-7788-3342',
+            password: '123',
+            isStudent: true,
+            campus: 'Universitas Negeri Manado',
+            nim: '230410080052',
+            joinedAt: daysAgoIso(7)
+          }
+        ],
+        promos: [
+          {
+            id: 'PRM-01',
+            code: 'MHS15',
+            name: 'Diskon Ekstra Mahasiswa',
+            type: 'percent', // 'percent' | 'fixed'
+            value: 15,
+            studentOnly: true,
+            active: true,
+            description: 'Tambahan potongan 15% khusus akun mahasiswa terverifikasi.'
+          },
+          {
+            id: 'PRM-02',
+            code: 'KUKUS10',
+            name: 'Promo Kukus Hangat',
+            type: 'percent',
+            value: 10,
+            studentOnly: false,
+            active: true,
+            description: 'Diskon 10% berlaku untuk semua menu dimsum & paket.'
+          },
+          {
+            id: 'PRM-03',
+            code: 'HEMAT5K',
+            name: 'Potongan Ongkir / Belanja',
+            type: 'fixed',
+            value: 5000,
+            studentOnly: false,
+            active: true,
+            description: 'Potongan langsung Rp5.000 untuk semua transaksi.'
+          }
+        ],
+        rawMaterials: [
+          { id: 'RM-01', name: 'Ayam Fillet Giling', stock: 12.5, unit: 'kg', minStock: 5 },
+          { id: 'RM-02', name: 'Udang Kupas Segar', stock: 3.2, unit: 'kg', minStock: 4 },
+          { id: 'RM-03', name: 'Tepung Tapioka Premium', stock: 9, unit: 'kg', minStock: 4 },
+          { id: 'RM-04', name: 'Kulit Dimsum Tipis', stock: 6, unit: 'pack', minStock: 8 },
+          { id: 'RM-05', name: 'Saus Mentai Base', stock: 8, unit: 'botol', minStock: 3 },
+          { id: 'RM-06', name: 'Keju Mozzarella Blok', stock: 2, unit: 'blok', minStock: 3 },
+          { id: 'RM-07', name: 'Chili Oil Homemade', stock: 11, unit: 'botol', minStock: 4 }
+        ],
+        orders: [
+          {
+            id: 'KKS-2406',
+            customerId: 'CST-01',
+            customerName: 'Nadia Putri',
+            customerPhone: '0812-4455-8891',
+            isStudentOrder: true,
+            orderType: 'Delivery Lokal',
+            address: 'Kos Graha Kampus Jl. Bahu No. 8',
+            pickupTime: '',
+            paymentMethod: 'QRIS',
+            paymentStatus: 'Menunggu Verifikasi',
+            status: 'Menunggu',
+            items: [
+              { menuId: 'PK-02', name: 'Paket Mahasiswa', variant: 'Mix Mentai & Ayam', sauce: 'Chili Oil', note: 'Pedas sedang', price: 34000, qty: 1 },
+              { menuId: 'MN-03', name: 'Dimsum Mentai Torch', variant: 'Mentai Original', sauce: 'Mentai Mayo', note: '', price: 25000, qty: 1 }
+            ],
+            subtotal: 59000,
+            studentDiscount: 8850,
+            voucherCode: '',
+            voucherDiscount: 0,
+            deliveryFee: 8000,
+            total: 58150,
+            reviewed: false,
+            createdAt: daysAgoIso(0, 0)
+          },
+          {
+            id: 'KKS-2405',
+            customerId: 'CST-02',
+            customerName: 'Bima Pratama',
+            customerPhone: '0852-9910-2231',
+            isStudentOrder: false,
+            orderType: 'Pick-up',
+            address: 'Ambil di Gerai KUKUS.CO',
+            pickupTime: '15 menit lagi',
+            paymentMethod: 'Transfer Bank',
+            paymentStatus: 'Lunas',
+            status: 'Diproses',
+            items: [
+              { menuId: 'PK-03', name: 'Paket Keluarga Besar', variant: 'Platter 5 Varian Komplit', sauce: 'Chili Oil', note: 'Pisah saus kacang', price: 82000, qty: 1 }
+            ],
+            subtotal: 82000,
+            studentDiscount: 0,
+            voucherCode: 'HEMAT5K',
+            voucherDiscount: 5000,
+            deliveryFee: 0,
+            total: 77000,
+            reviewed: false,
+            createdAt: daysAgoIso(0, 1)
+          },
+          {
+            id: 'KKS-2404',
+            customerId: 'CST-03',
+            customerName: 'Siti Rahmawati',
+            customerPhone: '0821-7788-3342',
+            isStudentOrder: true,
+            orderType: 'Delivery Lokal',
+            address: 'Asrama Putri Kampus Blok C No. 4',
+            pickupTime: '',
+            paymentMethod: 'QRIS',
+            paymentStatus: 'Lunas',
+            status: 'Selesai',
+            items: [
+              { menuId: 'MN-01', name: 'Dimsum Ayam Original', variant: 'Ayam Original', sauce: 'Chili Oil', note: '', price: 18000, qty: 2 },
+              { menuId: 'MN-04', name: 'Dimsum Keju Lumer', variant: 'Keju Mozzarella', sauce: 'Saus Kacang', note: '', price: 21000, qty: 1 }
+            ],
+            subtotal: 57000,
+            studentDiscount: 8550,
+            voucherCode: '',
+            voucherDiscount: 0,
+            deliveryFee: 8000,
+            total: 56450,
+            reviewed: true,
+            createdAt: daysAgoIso(0, 3)
+          },
+          {
+            id: 'KKS-2403',
+            customerId: 'CST-01',
+            customerName: 'Nadia Putri',
+            customerPhone: '0812-4455-8891',
+            isStudentOrder: true,
+            orderType: 'Pick-up',
+            address: 'Ambil di Gerai KUKUS.CO',
+            pickupTime: '30 menit lagi',
+            paymentMethod: 'Tunai',
+            paymentStatus: 'Lunas',
+            status: 'Selesai',
+            items: [
+              { menuId: 'PK-01', name: 'Paket Hemat Kukus', variant: 'Mix Semua Varian', sauce: 'Chili Oil', note: '', price: 28000, qty: 2 }
+            ],
+            subtotal: 56000,
+            studentDiscount: 8400,
+            voucherCode: '',
+            voucherDiscount: 0,
+            deliveryFee: 0,
+            total: 47600,
+            reviewed: true,
+            createdAt: daysAgoIso(2, 2)
+          },
+          {
+            id: 'KKS-2402',
+            customerId: 'CST-02',
+            customerName: 'Bima Pratama',
+            customerPhone: '0852-9910-2231',
+            isStudentOrder: false,
+            orderType: 'Delivery Lokal',
+            address: 'Perumahan Griya Paniki Indah Blok B12',
+            pickupTime: '',
+            paymentMethod: 'Transfer Bank',
+            paymentStatus: 'Lunas',
+            status: 'Selesai',
+            items: [
+              { menuId: 'PK-03', name: 'Paket Keluarga Besar', variant: 'Platter Favorit Mentai', sauce: 'Mentai Mayo', note: '', price: 82000, qty: 2 }
+            ],
+            subtotal: 164000,
+            studentDiscount: 0,
+            voucherCode: 'KUKUS10',
+            voucherDiscount: 16400,
+            deliveryFee: 8000,
+            total: 155600,
+            reviewed: true,
+            createdAt: daysAgoIso(5, 1)
+          },
+          {
+            id: 'KKS-2401',
+            customerId: 'CST-03',
+            customerName: 'Siti Rahmawati',
+            customerPhone: '0821-7788-3342',
+            isStudentOrder: true,
+            orderType: 'Pick-up',
+            address: 'Ambil di Gerai KUKUS.CO',
+            pickupTime: '15 menit lagi',
+            paymentMethod: 'QRIS',
+            paymentStatus: 'Lunas',
+            status: 'Selesai',
+            items: [
+              { menuId: 'MN-02', name: 'Dimsum Udang Rambutan', variant: 'Udang Utuh', sauce: 'Chili Oil', note: '', price: 22000, qty: 3 }
+            ],
+            subtotal: 66000,
+            studentDiscount: 9900,
+            voucherCode: '',
+            voucherDiscount: 0,
+            deliveryFee: 0,
+            total: 56100,
+            reviewed: false,
+            createdAt: daysAgoIso(11, 2)
+          }
+        ],
+        reviews: [
+          {
+            id: 'REV-01',
+            orderId: 'KKS-2404',
+            customerName: 'Siti Rahmawati',
+            rating: 5,
+            comment: 'Dimsum ayamnya daging banget, nggak cuma tepung! Promo mahasiswanya sangat membantu akhir bulan.',
+            createdAt: daysAgoIso(0, 2)
+          },
+          {
+            id: 'REV-02',
+            orderId: 'KKS-2403',
+            customerName: 'Nadia Putri',
+            rating: 5,
+            comment: 'Paket Hemat sama chili oil-nya juara. Pick-up cepat dan masih hangat pas sampai kos.',
+            createdAt: daysAgoIso(2, 1)
+          },
+          {
+            id: 'REV-03',
+            orderId: 'KKS-2402',
+            customerName: 'Bima Pratama',
+            rating: 4,
+            comment: 'Platter keluarga isinya banyak dan saus mentainya lumer. Pengiriman rapi dan aman.',
+            createdAt: daysAgoIso(5, 0)
+          }
+        ],
+        financeRecords: [
+          {
+            id: 'FIN-01',
+            type: 'Pengeluaran',
+            category: 'Bahan Baku',
+            description: 'Belanja ayam fillet 5 kg & udang segar 2 kg',
+            amount: 145000,
+            date: daysAgoIso(1)
+          },
+          {
+            id: 'FIN-02',
+            type: 'Pengeluaran',
+            category: 'Kemasan & Operasional',
+            description: 'Box kertas food-grade, sumpit bambu & gas kukusan',
+            amount: 55000,
+            date: daysAgoIso(3)
+          },
+          {
+            id: 'FIN-03',
+            type: 'Pemasukan',
+            category: 'Catering Offline',
+            description: 'Pesanan snack rapat himpunan kampus (35 porsi)',
+            amount: 210000,
+            date: daysAgoIso(4)
+          }
+        ]
+      };
+    }
+
+    /* =========================================================================
+     * 2. FUNGSI UTILITAS, FORMATTER, TOAST, MODAL & GENERATOR SVG ARTISAN
+     * ========================================================================= */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return 'Rp' + Math.round(n).toLocaleString('id-ID');
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return '-';
+      try {
+        return new Date(iso).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch {
+        return '-';
+      }
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return '-';
+      try {
+        return new Date(iso).toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return '-';
+      }
+    }
+
+    function isToday(iso) {
+      if (!iso) return false;
+      const d = new Date(iso);
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate();
+    }
+
+    function copyToClipboard(text, label = 'Teks') {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} berhasil disalin: ${text}`, 'success');
+      } catch (e) {
+        showToast(`Gagal menyalin ${label}.`, 'error');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const styles = {
+        success: 'bg-pandan text-white',
+        error: 'bg-chili text-white',
+        warning: 'bg-steamer text-ink',
+        info: 'bg-ink text-cream'
+      };
+      const icons = { success: '✓', error: '✕', warning: '!', info: '•' };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border-1.5 border-ink shadow-[3px_3px_0px_#1F1A17] text-xs font-semibold flex items-center gap-2.5 transition-all duration-200 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center font-mono font-bold shrink-0">${icons[type] || '•'}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    function openModal(htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      if (!overlay || !box) return;
+      box.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        'Menunggu': 'bg-steamer/25 text-ink border-ink',
+        'Diproses': 'bg-amber-200 text-ink border-ink',
+        'Siap Diambil': 'bg-sky-200 text-ink border-ink',
+        'Dikirim': 'bg-indigo-200 text-ink border-ink',
+        'Selesai': 'bg-pandan text-white border-ink',
+        'Ditolak': 'bg-chili text-white border-ink'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${map[status] || 'bg-sand text-ink border-ink'}">${escapeHtml(status)}</span>`;
+    }
+
+    function getPaymentBadge(status) {
+      const map = {
+        'Lunas': 'bg-pandan/15 text-pandan border-pandan',
+        'Menunggu Verifikasi': 'bg-steamer/25 text-ink border-ink',
+        'Bayar di Tempat': 'bg-sand text-ink border-ink',
+        'Belum Bayar': 'bg-chili/15 text-chili border-chili'
+      };
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${map[status] || 'bg-sand text-ink border-ink'}">${escapeHtml(status)}</span>`;
+    }
+
+    // Ilustrasi SVG inline unik untuk setiap produk dimsum (100% offline-safe untuk GitHub Pages)
+    function getMenuSVG(svgKey) {
+      const palettes = {
+        ayam: { bg: '#F7E7CE', accent: '#C43A27', top: '#E89B3C', badge: 'AYAM' },
+        udang: { bg: '#FCE4D6', accent: '#D9534F', top: '#F09A6E', badge: 'UDANG' },
+        mentai: { bg: '#FBE1C8', accent: '#C43A27', top: '#E36C3A', badge: 'MENTAI' },
+        keju: { bg: '#FDF0C4', accent: '#D89A2B', top: '#F4C542', badge: 'KEJU' },
+        nori: { bg: '#DCEBDD', accent: '#2E6A4F', top: '#254434', badge: 'NORI' },
+        paket_hemat: { bg: '#F3E5D0', accent: '#C43A27', top: '#D89A2B', badge: 'ISI 6' },
+        paket_mhs: { bg: '#E3EFE6', accent: '#2E6A4F', top: '#D89A2B', badge: 'KAMPUS' },
+        paket_keluarga: { bg: '#F6E0CE', accent: '#C43A27', top: '#D89A2B', badge: 'ISI 20' }
+      };
+      const p = palettes[svgKey] || palettes.ayam;
+      const isPaket = svgKey && svgKey.startsWith('paket');
+
+      return `
+        <svg viewBox="0 0 240 150" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="150" fill="${p.bg}" />
+          <circle cx="120" cy="84" r="56" fill="#E6C792" stroke="#1F1A17" stroke-width="2.2" />
+          <circle cx="120" cy="84" r="48" fill="#FAF5EC" stroke="#1F1A17" stroke-width="1.5" stroke-dasharray="4 3" />
+          ${isPaket ? `
+            <!-- 4 Dimsum dalam kukusan paket -->
+            <g stroke="#1F1A17" stroke-width="1.8">
+              <circle cx="98" cy="68" r="15" fill="#F6DFB0"/>
+              <circle cx="98" cy="68" r="6" fill="${p.top}"/>
+              <circle cx="142" cy="68" r="15" fill="#F6DFB0"/>
+              <circle cx="142" cy="68" r="6" fill="#C43A27"/>
+              <circle cx="98" cy="100" r="15" fill="#F6DFB0"/>
+              <circle cx="98" cy="100" r="6" fill="#F4C542"/>
+              <circle cx="142" cy="100" r="15" fill="#F6DFB0"/>
+              <circle cx="142" cy="100" r="6" fill="#2E6A4F"/>
+            </g>
+          ` : `
+            <!-- 3 Dimsum artisan -->
+            <g stroke="#1F1A17" stroke-width="2">
+              <ellipse cx="96" cy="92" rx="18" ry="15" fill="${svgKey === 'nori' ? '#2B4C3B' : '#F6DFB0'}"/>
+              <circle cx="96" cy="89" r="7" fill="${p.top}"/>
+              <ellipse cx="144" cy="92" rx="18" ry="15" fill="${svgKey === 'nori' ? '#2B4C3B' : '#F6DFB0'}"/>
+              <circle cx="144" cy="89" r="7" fill="${p.top}"/>
+              <ellipse cx="120" cy="70" rx="20" ry="16" fill="${svgKey === 'nori' ? '#2B4C3B' : '#F9E8C4'}"/>
+              <circle cx="120" cy="67" r="8" fill="${p.top}"/>
+              ${svgKey === 'mentai' ? `<path d="M110 66 Q120 58 130 66" stroke="#1F1A17" stroke-width="1.5" fill="none"/>` : ''}
+            </g>
+          `}
+          <!-- Uap hangat -->
+          <path d="M98 24 C98 18 103 18 103 12" stroke="${p.accent}" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <path d="M120 20 C120 14 125 14 125 8" stroke="${p.accent}" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <path d="M142 24 C142 18 147 18 147 12" stroke="${p.accent}" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <!-- Badge pojok -->
+          <rect x="12" y="12" width="58" height="20" rx="6" fill="#FFFDF8" stroke="#1F1A17" stroke-width="1.5"/>
+          <text x="41" y="25.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#1F1A17">${p.badge}</text>
+        </svg>
+      `;
+    }
+
+    function getQrisSVG() {
+      return `
+        <svg viewBox="0 0 160 160" class="w-40 h-40 mx-auto rounded-xl border-1.5 border-ink bg-white p-2" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="38" height="38" fill="none" stroke="#1F1A17" stroke-width="6"/>
+          <rect x="19" y="19" width="16" height="16" fill="#1F1A17"/>
+          <rect x="114" y="8" width="38" height="38" fill="none" stroke="#1F1A17" stroke-width="6"/>
+          <rect x="125" y="19" width="16" height="16" fill="#1F1A17"/>
+          <rect x="8" y="114" width="38" height="38" fill="none" stroke="#1F1A17" stroke-width="6"/>
+          <rect x="19" y="125" width="16" height="16" fill="#1F1A17"/>
+          <rect x="58" y="12" width="10" height="10" fill="#1F1A17"/>
+          <rect x="76" y="12" width="10" height="20" fill="#1F1A17"/>
+          <rect x="94" y="22" width="10" height="10" fill="#1F1A17"/>
+          <rect x="58" y="38" width="20" height="10" fill="#1F1A17"/>
+          <rect x="12" y="60" width="24" height="10" fill="#1F1A17"/>
+          <rect x="46" y="60" width="12" height="24" fill="#1F1A17"/>
+          <rect x="68" y="62" width="24" height="24" rx="4" fill="#C43A27"/>
+          <text x="80" y="77" text-anchor="middle" font-size="8" font-family="monospace" font-weight="bold" fill="#FFF">QRIS</text>
+          <rect x="102" y="60" width="16" height="10" fill="#1F1A17"/>
+          <rect x="130" y="60" width="18" height="18" fill="#1F1A17"/>
+          <rect x="12" y="84" width="12" height="18" fill="#1F1A17"/>
+          <rect x="34" y="92" width="24" height="10" fill="#1F1A17"/>
+          <rect x="68" y="96" width="14" height="18" fill="#1F1A17"/>
+          <rect x="92" y="92" width="24" height="12" fill="#1F1A17"/>
+          <rect x="126" y="92" width="22" height="10" fill="#1F1A17"/>
+          <rect x="60" y="124" width="22" height="22" fill="#1F1A17"/>
+          <rect x="94" y="114" width="12" height="32" fill="#1F1A17"/>
+          <rect x="116" y="118" width="14" height="14" fill="#1F1A17"/>
+          <rect x="136" y="128" width="14" height="18" fill="#1F1A17"/>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+     * 3. STATE MANAGER, LOCAL SESSION & FIREBASE REALTIME DATABASE SYNC
+     * ========================================================================= */
+    const SHARED_COLLECTIONS = ['menus', 'customers', 'promos', 'rawMaterials', 'orders', 'reviews', 'financeRecords'];
+    let cloudStatus = 'connecting'; // 'connecting' | 'online' | 'syncing' | 'error'
+    let lastSyncedSharedJSON = '';
+    let lastSyncedCollectionHashes = {};
+    let lastCloudSyncTime = null;
+    let lastCloudError = '';
+    let cloudEventSource = null;
+    let cloudFallbackTimer = null;
+    let pendingBackgroundRender = false;
+
+    function normalizeArray(rawVal) {
+      if (!rawVal) return [];
+      if (Array.isArray(rawVal)) return rawVal.filter(Boolean);
+      if (typeof rawVal === 'object') return Object.values(rawVal).filter(Boolean);
+      return [];
+    }
+
+    function extractSharedPayload(targetState) {
+      return {
+        menus: normalizeArray(targetState.menus),
+        customers: normalizeArray(targetState.customers),
+        promos: normalizeArray(targetState.promos),
+        rawMaterials: normalizeArray(targetState.rawMaterials),
+        orders: normalizeArray(targetState.orders).map(o => ({
+          ...o,
+          items: normalizeArray(o.items)
+        })),
+        reviews: normalizeArray(targetState.reviews),
+        financeRecords: normalizeArray(targetState.financeRecords),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function computeCollectionHashes(payload) {
+      const hashes = {};
+      SHARED_COLLECTIONS.forEach((key) => {
+        hashes[key] = JSON.stringify(payload[key] || []);
+      });
+      return hashes;
+    }
+
+    function getComparableSharedJSON(targetState) {
+      const payload = extractSharedPayload(targetState);
+      delete payload.updatedAt;
+      return JSON.stringify(payload);
+    }
+
+    function updateCloudStatusBadge(status, labelText = '') {
+      cloudStatus = status;
+      const dot = document.getElementById('cloud-status-dot');
+      const text = document.getElementById('cloud-status-text');
+      if (!dot || !text) return;
+
+      const config = {
+        connecting: { dotClass: 'w-2 h-2 rounded-full bg-steamer animate-pulse', text: 'Menghubungkan...' },
+        syncing: { dotClass: 'w-2 h-2 rounded-full bg-steamer animate-ping', text: 'Menyinkronkan...' },
+        online: { dotClass: 'w-2 h-2 rounded-full bg-pandan', text: 'Cloud Online' },
+        error: { dotClass: 'w-2 h-2 rounded-full bg-chili', text: 'Mode Lokal' }
+      };
+      const cfg = config[status] || config.online;
+      dot.className = cfg.dotClass;
+      text.textContent = labelText || cfg.text;
+    }
+
+    function loadState() {
+      const base = createSeedData();
+      try {
+        const rawCache = localStorage.getItem(STORAGE_KEY);
+        if (rawCache) {
+          const parsed = JSON.parse(rawCache);
+          if (parsed && Array.isArray(parsed.menus) && parsed.menus.length > 0) {
+            base.menus = normalizeArray(parsed.menus);
+            base.customers = normalizeArray(parsed.customers);
+            base.promos = normalizeArray(parsed.promos);
+            base.rawMaterials = normalizeArray(parsed.rawMaterials);
+            base.orders = normalizeArray(parsed.orders).map(o => ({ ...o, items: normalizeArray(o.items) }));
+            base.reviews = normalizeArray(parsed.reviews);
+            base.financeRecords = normalizeArray(parsed.financeRecords);
+          }
+        }
+
+        const rawSession = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (rawSession) {
+          const parsedSession = JSON.parse(rawSession);
+          if (parsedSession && parsedSession.session) {
+            base.session = { ...base.session, ...parsedSession.session };
+            base.cart = normalizeArray(parsedSession.cart);
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal membaca cache lokal, menggunakan data awal:', e);
+      }
+      return base;
+    }
+
+    let state = loadState();
+    let ui = {
+      authTab: 'login', // 'login' | 'register'
+      customerTab: 'home', // 'home' | 'catalog' | 'cart' | 'orders'
+      catalogFilter: 'Semua',
+      catalogSearch: '',
+      checkoutOrderType: 'Delivery Lokal',
+      checkoutAddress: 'Kos Graha Kampus Jl. Bahu Lingkungan II No. 8',
+      checkoutPickupTime: '15 menit lagi',
+      checkoutPayment: 'QRIS',
+      qrisConfirmed: false,
+      adminTab: 'dashboard', // dashboard, orders, payments, menu, raw, finished, sales, finance, promo, customers
+      adminOrderFilter: 'Semua',
+      adminOrderSearch: '',
+      salesPeriod: 'Harian'
+    };
+
+    function saveState(targetState = state, pushToCloud = true, forceFullPut = false) {
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+          session: targetState.session,
+          cart: targetState.cart
+        }));
+
+        const sharedPayload = extractSharedPayload(targetState);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sharedPayload));
+
+        const currentComparable = getComparableSharedJSON(targetState);
+        if (pushToCloud && (forceFullPut || currentComparable !== lastSyncedSharedJSON)) {
+          const nextHashes = computeCollectionHashes(sharedPayload);
+          const changedPatch = {};
+          let hasDiff = false;
+
+          SHARED_COLLECTIONS.forEach((key) => {
+            if (forceFullPut || nextHashes[key] !== lastSyncedCollectionHashes[key]) {
+              changedPatch[key] = sharedPayload[key];
+              hasDiff = true;
+            }
+          });
+
+          lastSyncedSharedJSON = currentComparable;
+          lastSyncedCollectionHashes = nextHashes;
+
+          if (forceFullPut) {
+            pushSharedDataToFirebase(sharedPayload, 'PUT');
+          } else if (hasDiff) {
+            changedPatch.updatedAt = sharedPayload.updatedAt;
+            pushSharedDataToFirebase(changedPatch, 'PATCH');
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal menyimpan state:', e);
+      }
+    }
+
+    async function pushSharedDataToFirebase(payload, method = 'PATCH') {
+      updateCloudStatusBadge('syncing');
+      try {
+        const res = await fetch(FIREBASE_DB_ENDPOINT, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${res.statusText})`);
+        lastCloudError = '';
+        lastCloudSyncTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateCloudStatusBadge('online', 'Cloud Online');
+      } catch (err) {
+        console.error('Gagal mengirim data ke Firebase RTDB:', err);
+        lastCloudError = err.message || 'Gagal terhubung ke server Firebase';
+        updateCloudStatusBadge('error', 'Mode Lokal');
+      }
+    }
+
+    function applyRemoteCloudData(remoteData) {
+      if (!remoteData || typeof remoteData !== 'object') return false;
+      if (remoteData.menus !== undefined) state.menus = normalizeArray(remoteData.menus);
+      if (remoteData.customers !== undefined) state.customers = normalizeArray(remoteData.customers);
+      if (remoteData.promos !== undefined) state.promos = normalizeArray(remoteData.promos);
+      if (remoteData.rawMaterials !== undefined) state.rawMaterials = normalizeArray(remoteData.rawMaterials);
+      if (remoteData.orders !== undefined) {
+        state.orders = normalizeArray(remoteData.orders).map(o => ({ ...o, items: normalizeArray(o.items) }));
+      }
+      if (remoteData.reviews !== undefined) state.reviews = normalizeArray(remoteData.reviews);
+      if (remoteData.financeRecords !== undefined) state.financeRecords = normalizeArray(remoteData.financeRecords);
+
+      const cleanPayload = extractSharedPayload(state);
+      lastSyncedSharedJSON = getComparableSharedJSON(state);
+      lastSyncedCollectionHashes = computeCollectionHashes(cleanPayload);
+      saveState(state, false);
+      return true;
+    }
+
+    function isUserActivelyTyping() {
+      const el = document.activeElement;
+      if (!el) return false;
+      return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT';
+    }
+
+    function safeRefreshFromCloud() {
+      if (isUserActivelyTyping()) {
+        pendingBackgroundRender = true;
+        return;
+      }
+      pendingBackgroundRender = false;
+      renderApp();
+    }
+
+    async function fetchFromFirebase(silent = true) {
+      if (!silent) updateCloudStatusBadge('syncing');
+      try {
+        const res = await fetch(FIREBASE_DB_ENDPOINT, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${res.statusText})`);
+        const remoteData = await res.json();
+
+        if (!remoteData || !remoteData.menus) {
+          const initialPayload = extractSharedPayload(state);
+          lastSyncedSharedJSON = getComparableSharedJSON(state);
+          lastSyncedCollectionHashes = computeCollectionHashes(initialPayload);
+          await pushSharedDataToFirebase(initialPayload, 'PUT');
+          if (!silent) showToast('Database online berhasil diinisialisasi!', 'success');
+          return;
+        }
+
+        const remoteComparable = getComparableSharedJSON(remoteData);
+        if (remoteComparable !== lastSyncedSharedJSON) {
+          applyRemoteCloudData(remoteData);
+          safeRefreshFromCloud();
+        }
+        lastCloudError = '';
+        lastCloudSyncTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateCloudStatusBadge('online', 'Cloud Online');
+        if (!silent) showToast('Data berhasil disinkronkan dari Firebase!', 'success');
+      } catch (err) {
+        console.error('Gagal mengambil data dari Firebase RTDB:', err);
+        lastCloudError = err.message || 'Tidak dapat menjangkau Firebase RTDB';
+        updateCloudStatusBadge('error', 'Mode Lokal');
+        if (!silent) showToast('Tidak dapat terhubung ke Firebase RTDB. Periksa koneksi atau Rules RTDB.', 'error');
+      }
+    }
+
+    function startFirebaseRealtimeStream() {
+      if (typeof EventSource === 'undefined') return;
+      try {
+        if (cloudEventSource) cloudEventSource.close();
+        cloudEventSource = new EventSource(FIREBASE_DB_ENDPOINT);
+
+        const handleStreamMessage = (event) => {
+          try {
+            if (!event.data) return;
+            const parsed = JSON.parse(event.data);
+            lastCloudError = '';
+            lastCloudSyncTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            updateCloudStatusBadge('online', 'Cloud Online');
+
+            if (parsed.path === '/' && parsed.data) {
+              const incomingComparable = getComparableSharedJSON(parsed.data);
+              if (incomingComparable !== lastSyncedSharedJSON) {
+                applyRemoteCloudData(parsed.data);
+                safeRefreshFromCloud();
+              }
+            } else if (parsed.path && parsed.path !== '/') {
+              fetchFromFirebase(true);
+            }
+          } catch (e) {}
+        };
+
+        cloudEventSource.addEventListener('put', handleStreamMessage);
+        cloudEventSource.addEventListener('patch', handleStreamMessage);
+        cloudEventSource.onerror = () => updateCloudStatusBadge('error', 'Reconnecting...');
+      } catch (e) {
+        console.warn('EventSource tidak tersedia:', e);
+      }
+    }
+
+    async function initFirebaseCloudSync() {
+      await fetchFromFirebase(true);
+      startFirebaseRealtimeStream();
+
+      if (cloudFallbackTimer) clearInterval(cloudFallbackTimer);
+      cloudFallbackTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') fetchFromFirebase(true);
+      }, 15000);
+
+      document.addEventListener('focusout', () => {
+        setTimeout(() => {
+          if (pendingBackgroundRender && !isUserActivelyTyping()) {
+            pendingBackgroundRender = false;
+            renderApp();
+          }
+        }, 180);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') fetchFromFirebase(true);
+      });
+    }
+
+    function forceUploadLocalToCloud() {
+      const payload = extractSharedPayload(state);
+      lastSyncedSharedJSON = getComparableSharedJSON(state);
+      lastSyncedCollectionHashes = computeCollectionHashes(payload);
+      pushSharedDataToFirebase(payload, 'PUT').then(() => {
+        closeModal();
+        showToast('Seluruh data lokal berhasil diunggah ke Firebase RTDB!', 'success');
+      });
+    }
+
+    function manualCloudSync() {
+      fetchFromFirebase(false);
+    }
+
+    function openCloudStatusModal() {
+      const isOnline = cloudStatus === 'online';
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold border border-ink ${isOnline ? 'bg-pandan text-white' : 'bg-chili text-white'}">
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                ${isOnline ? 'TERHUBUNG ONLINE' : 'PERLU PERHATIAN'}
+              </span>
+              <h3 class="font-editorial text-xl font-bold mt-2">Database Online (Firebase RTDB)</h3>
+            </div>
+            <button onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold hover:bg-bamboo">✕</button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-bamboo border border-ink/30 space-y-2 text-xs">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-muted">Endpoint Realtime Database</div>
+              <div class="font-mono text-[11px] break-all text-ink mt-0.5">${escapeHtml(FIREBASE_RTDB_URL)}/</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-ink/15">
+              <div>
+                <span class="text-muted">Sinkron Terakhir:</span>
+                <div class="font-mono font-bold">${escapeHtml(lastCloudSyncTime || 'Belum tersinkron')}</div>
+              </div>
+              <div>
+                <span class="text-muted">Data Tersimpan:</span>
+                <div class="font-mono font-bold">${state.menus.length} Menu • ${state.orders.length} Pesanan</div>
+              </div>
+            </div>
+            ${lastCloudError ? `
+              <div class="p-2.5 rounded-lg bg-chili/10 border border-chili text-chili text-[11px]">
+                <strong>Detail Error:</strong> ${escapeHtml(lastCloudError)}<br/>
+                Pastikan di <em>Realtime Database &rarr; Rules</em> Firebase Console sudah diatur <code>".read": true, ".write": true</code>.
+              </div>
+            ` : ''}
+          </div>
+          <div class="p-3 rounded-xl bg-cream border border-ink/20 text-[11px] text-muted leading-relaxed">
+            <strong class="text-ink">Siap Online via GitHub Pages:</strong> Unggah file <code>index.html</code> ini ke repositori GitHub dan aktifkan <em>Settings &rarr; Pages</em>. Semua pesanan Pelanggan &amp; Admin otomatis tersinkron real-time.
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="closeModal(); manualCloudSync();" class="flex-1 px-4 py-2.5 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">
+              ↻ Tarik Data Terbaru
+            </button>
+            <button onclick="forceUploadLocalToCloud()" class="flex-1 px-4 py-2.5 rounded-xl bg-bamboo text-ink btn-editorial text-xs font-bold">
+              ↑ Kirim Data Lokal ke Cloud
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+     * 4. SISTEM AUTENTIKASI RESMI (LOGIN / REGISTRASI / LOGOUT)
+     * ========================================================================= */
+    function getCurrentUser() {
+      if (!state.session.isLoggedIn) return null;
+      if (state.session.role === 'admin') {
+        return { id: 'ADMIN', name: 'Pengelola UMKM', email: 'admin@kukus.co', role: 'admin' };
+      }
+      return state.customers.find(c => c.id === state.session.userId) || null;
+    }
+
+    function setAuthTab(tab) {
+      ui.authTab = tab;
+      renderApp();
+    }
+
+    function fillDemoCredentials(type) {
+      ui.authTab = 'login';
+      renderApp();
+      setTimeout(() => {
+        const emailEl = document.getElementById('login-email');
+        const passEl = document.getElementById('login-password');
+        if (!emailEl || !passEl) return;
+        if (type === 'admin') {
+          emailEl.value = 'admin@kukus.co';
+          passEl.value = 'admin123';
+        } else {
+          emailEl.value = 'nadia.putri@unsrat.ac.id';
+          passEl.value = '123';
+        }
+      }, 20);
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+      const password = (document.getElementById('login-password')?.value || '').trim();
+
+      if (!email || !password) {
+        showToast('Mohon isi email dan kata sandi.', 'warning');
+        return;
+      }
+
+      // Login Admin Resmi
+      if (email === 'admin@kukus.co' && password === 'admin123') {
+        state.session = { isLoggedIn: true, role: 'admin', userId: 'ADMIN', appliedVoucher: null };
+        ui.adminTab = 'dashboard';
+        saveState(state, false);
+        showToast('Selamat datang kembali, Admin KUKUS.CO!', 'success');
+        renderApp();
+        return;
+      }
+
+      // Login Pelanggan
+      const user = state.customers.find(c => c.email.toLowerCase() === email && c.password === password);
+      if (!user) {
+        showToast('Email atau kata sandi tidak cocok. Periksa kembali atau daftar akun baru.', 'error');
+        return;
+      }
+
+      state.session = { isLoggedIn: true, role: 'customer', userId: user.id, appliedVoucher: null };
+      ui.customerTab = 'home';
+      saveState(state, false);
+      showToast(`Selamat datang, ${user.name}!`, 'success');
+      renderApp();
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const name = (document.getElementById('reg-name')?.value || '').trim();
+      const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
+      const phone = (document.getElementById('reg-phone')?.value || '').trim();
+      const password = (document.getElementById('reg-password')?.value || '').trim();
+      const isStudent = Boolean(document.getElementById('reg-student')?.checked);
+      const campus = (document.getElementById('reg-campus')?.value || '').trim();
+      const nim = (document.getElementById('reg-nim')?.value || '').trim();
+
+      if (!name || !email || !phone || !password) {
+        showToast('Lengkapi semua kolom wajib terlebih dahulu.', 'warning');
+        return;
+      }
+      if (email === 'admin@kukus.co' || state.customers.some(c => c.email.toLowerCase() === email)) {
+        showToast('Email tersebut sudah terdaftar. Silakan masuk menggunakan akun Anda.', 'error');
+        return;
+      }
+      if (isStudent && (!campus || !nim)) {
+        showToast('Isi nama kampus dan NIM untuk mengaktifkan promo mahasiswa.', 'warning');
+        return;
+      }
+
+      const newUser = {
+        id: 'CST-' + String(Date.now()).slice(-4),
+        name,
+        email,
+        phone,
+        password,
+        isStudent,
+        campus: isStudent ? campus : '',
+        nim: isStudent ? nim : '',
+        joinedAt: new Date().toISOString()
+      };
+
+      state.customers.unshift(newUser);
+      state.session = { isLoggedIn: true, role: 'customer', userId: newUser.id, appliedVoucher: null };
+      ui.customerTab = 'home';
+      saveState(state, true);
+      showToast(`Registrasi berhasil! Selamat datang, ${name}.`, 'success');
+      renderApp();
+    }
+
+    function handleLogout() {
+      state.session = { isLoggedIn: false, role: null, userId: null, appliedVoucher: null };
+      state.cart = [];
+      ui.authTab = 'login';
+      saveState(state, false);
+      showToast('Anda telah keluar dari akun.', 'info');
+      renderApp();
+    }
+
+    function renderAuthView() {
+      const isLogin = ui.authTab === 'login';
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2 sm:py-6">
+          <!-- Panel Kiri: Editorial Showcase -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream border-1.5 border-ink text-xs font-mono font-bold">
+              <span class="w-2 h-2 rounded-full bg-chili"></span>
+              KUKUSAN SEGAR SETIAP HARI • UMKM MANADO
+            </div>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-extrabold leading-[1.1] text-ink">
+              Dimsum Artisan Hangat, <span class="text-chili italic">Kukus Segar</span> Langsung dari Dapur UMKM.
+            </h1>
+            <p class="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+              Pesan dimsum ayam, udang, mentai, keju, hingga paket hemat mahasiswa dengan pilihan <strong>Delivery Lokal</strong> atau <strong>Pick-up</strong> tanpa antre. Masuk untuk mulai memesan atau mengelola gerai UMKM.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 max-w-lg pt-1">
+              <div class="p-3.5 rounded-2xl card-editorial">
+                <div class="font-mono text-xl font-bold text-chili">15%</div>
+                <div class="text-[11px] font-semibold text-muted mt-0.5">Diskon Mahasiswa</div>
+              </div>
+              <div class="p-3.5 rounded-2xl card-editorial">
+                <div class="font-mono text-xl font-bold text-pandan">${state.menus.length}</div>
+                <div class="text-[11px] font-semibold text-muted mt-0.5">Menu &amp; Paket</div>
+              </div>
+              <div class="p-3.5 rounded-2xl card-editorial">
+                <div class="font-mono text-xl font-bold text-steamer">4.9★</div>
+                <div class="text-[11px] font-semibold text-muted mt-0.5">Rating Pelanggan</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Kanan: Form Login / Registrasi Resmi -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl card-editorial p-6 sm:p-7 space-y-5">
+              <!-- Tab Switcher Masuk / Daftar -->
+              <div class="grid grid-cols-2 p-1 rounded-xl bg-bamboo border-1.5 border-ink">
+                <button onclick="setAuthTab('login')" class="py-2 rounded-lg text-xs font-bold transition ${isLogin ? 'bg-ink text-cream' : 'text-ink hover:bg-sand'}">
+                  Masuk Akun
+                </button>
+                <button onclick="setAuthTab('register')" class="py-2 rounded-lg text-xs font-bold transition ${!isLogin ? 'bg-ink text-cream' : 'text-ink hover:bg-sand'}">
+                  Daftar Pelanggan
+                </button>
+              </div>
+
+              ${isLogin ? `
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                  <div>
+                    <h2 class="font-editorial text-2xl font-bold">Selamat Datang</h2>
+                    <p class="text-xs text-muted mt-0.5">Masuk menggunakan akun Pelanggan atau Admin UMKM.</p>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Email</label>
+                    <input id="login-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm input-editorial" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Kata Sandi</label>
+                    <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl text-sm input-editorial" />
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-chili text-white btn-editorial text-sm font-bold">
+                    Masuk ke KUKUS.CO &rarr;
+                  </button>
+                </form>
+
+                <!-- Panduan Akun Pengujian / Presentasi -->
+                <div class="pt-3 border-t border-ink/15 space-y-2">
+                  <div class="text-[11px] font-mono font-bold uppercase text-muted">Akses Cepat Akun Pengujian:</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="fillDemoCredentials('customer')" class="p-2.5 rounded-xl bg-bamboo border border-ink/40 hover:border-ink text-left transition">
+                      <div class="text-xs font-bold text-ink">Pelanggan</div>
+                      <div class="text-[10px] font-mono text-muted truncate">nadia.putri@unsrat.ac.id</div>
+                      <div class="text-[10px] font-mono text-pandan">Sandi: 123</div>
+                    </button>
+                    <button type="button" onclick="fillDemoCredentials('admin')" class="p-2.5 rounded-xl bg-bamboo border border-ink/40 hover:border-ink text-left transition">
+                      <div class="text-xs font-bold text-ink">Admin UMKM</div>
+                      <div class="text-[10px] font-mono text-muted truncate">admin@kukus.co</div>
+                      <div class="text-[10px] font-mono text-chili">Sandi: admin123</div>
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <form onsubmit="handleRegister(event)" class="space-y-3.5">
+                  <div>
+                    <h2 class="font-editorial text-2xl font-bold">Buat Akun Pelanggan</h2>
+                    <p class="text-xs text-muted mt-0.5">Daftar gratis dan klaim diskon khusus mahasiswa.</p>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Nama Lengkap</label>
+                    <input id="reg-name" type="text" required placeholder="Contoh: Raka Mahendra" class="w-full px-3.5 py-2 rounded-xl text-sm input-editorial" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold mb-1">Email</label>
+                      <input id="reg-email" type="email" required placeholder="raka@email.com" class="w-full px-3.5 py-2 rounded-xl text-sm input-editorial" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold mb-1">No. WhatsApp</label>
+                      <input id="reg-phone" type="text" required placeholder="0812-xxxx-xxxx" class="w-full px-3.5 py-2 rounded-xl text-sm input-editorial" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Kata Sandi</label>
+                    <input id="reg-password" type="password" required placeholder="Buat kata sandi" class="w-full px-3.5 py-2 rounded-xl text-sm input-editorial" />
+                  </div>
+                  <label class="flex items-center gap-2 p-3 rounded-xl bg-bamboo border border-ink/40 cursor-pointer">
+                    <input id="reg-student" type="checkbox" onchange="document.getElementById('reg-student-fields').classList.toggle('hidden', !this.checked)" class="w-4 h-4 accent-pandan" />
+                    <span class="text-xs font-bold">Saya Mahasiswa (Aktifkan Diskon 15%)</span>
+                  </label>
+                  <div id="reg-student-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-pandan/10 border border-pandan/40">
+                    <div>
+                      <label class="block text-[11px] font-bold mb-1">Nama Kampus</label>
+                      <input id="reg-campus" type="text" placeholder="UNSRAT / UNIMA" class="w-full px-3 py-1.5 rounded-lg text-xs input-editorial" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold mb-1">NIM</label>
+                      <input id="reg-nim" type="text" placeholder="22021106..." class="w-full px-3 py-1.5 rounded-lg text-xs input-editorial" />
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-pandan text-white btn-editorial text-sm font-bold">
+                    Daftar &amp; Mulai Pesan
+                  </button>
+                </form>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+     * 5. FITUR USER (PELANGGAN): BERANDA, KATALOG, KERANJANG, CHECKOUT, PESANAN
+     * ========================================================================= */
+    function setCustomerTab(tab) {
+      ui.customerTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function setCatalogFilter(cat) {
+      ui.catalogFilter = cat;
+      renderApp();
+    }
+
+    function setCatalogSearch(val) {
+      ui.catalogSearch = val;
+      renderApp();
+    }
+
+    function renderCustomerHome() {
+      const user = getCurrentUser();
+      const popularMenus = state.menus.filter(m => m.popular).slice(0, 4);
+      const activePromos = state.promos.filter(p => p.active);
+
+      return `
+        <div class="space-y-8">
+          <!-- Hero Banner -->
+          <section class="rounded-3xl card-editorial p-6 sm:p-8 bg-gradient-to-br from-cream via-cream to-bamboo relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-8 space-y-4">
+                <div class="inline-flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-pandan text-white text-xs font-mono font-bold border border-ink">
+                    HALO, ${escapeHtml(user.name.toUpperCase())}
+                  </span>
+                  ${user.isStudent ? `<span class="px-3 py-1 rounded-full bg-steamer/30 text-ink text-xs font-mono font-bold border border-ink">🎓 Mahasiswa Terverifikasi (-15%)</span>` : ''}
+                </div>
+                <h1 class="font-editorial text-3xl sm:text-4xl font-extrabold leading-tight">
+                  Dimsum Kukus Segar, <span class="text-chili">Siap Antar</span> atau <span class="text-pandan">Ambil Cepat</span> di Gerai.
+                </h1>
+                <p class="text-sm text-muted max-w-2xl leading-relaxed">
+                  Dibuat setiap pagi dari daging ayam fillet &amp; udang segar tanpa pengawet. Tersedia pilihan varian original, mentai torch, keju lumer, hingga paket hemat kampus.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button onclick="setCustomerTab('catalog')" class="px-5 py-3 rounded-xl bg-chili text-white btn-editorial text-sm font-bold">
+                    Lihat Katalog Dimsum &rarr;
+                  </button>
+                  <button onclick="setCustomerTab('orders')" class="px-5 py-3 rounded-xl bg-bamboo text-ink btn-editorial text-sm font-bold">
+                    Pantau Status Pesanan
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl bg-cream border-1.5 border-ink">
+                  <div class="text-xs font-bold text-muted">Jam Operasional</div>
+                  <div class="font-mono font-bold text-sm mt-1">10.00 – 22.00</div>
+                  <div class="text-[11px] text-pandan font-semibold mt-0.5">● Buka Hari Ini</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cream border-1.5 border-ink">
+                  <div class="text-xs font-bold text-muted">Delivery Lokal</div>
+                  <div class="font-mono font-bold text-sm mt-1">${formatRupiah(DELIVERY_FEE)}</div>
+                  <div class="text-[11px] text-muted mt-0.5">Pick-up Gratis</div>
+                </div>
+                <div class="col-span-2 p-4 rounded-2xl bg-ink text-cream border-1.5 border-ink">
+                  <div class="text-[11px] font-mono text-steamer font-bold">PROMO MAHASISWA AKTIF</div>
+                  <div class="text-xs mt-1 leading-relaxed">
+                    ${user.isStudent
+                      ? `Akun mahasiswa Anda (${escapeHtml(user.campus)}) otomatis mendapat diskon <strong>15%</strong> di keranjang!`
+                      : 'Verifikasi NIM &amp; Kampus di halaman Keranjang untuk langsung menikmati diskon <strong>15%</strong>.'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Menu Populer -->
+          <section class="space-y-4">
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <h2 class="font-editorial text-2xl font-bold">Menu Populer Hari Ini</h2>
+                <p class="text-xs text-muted">Paling sering dipesan pelanggan dan anak kampus.</p>
+              </div>
+              <button onclick="setCustomerTab('catalog')" class="text-xs font-bold text-chili hover:underline">Lihat Semua &rarr;</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${popularMenus.map(m => renderMenuCard(m)).join('')}
+            </div>
+          </section>
+
+          <!-- Promo & Voucher Aktif -->
+          <section class="space-y-4">
+            <h2 class="font-editorial text-2xl font-bold">Promo &amp; Voucher Aktif</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${activePromos.length === 0 ? `<div class="col-span-3 p-6 rounded-2xl card-editorial text-center text-sm text-muted">Belum ada promo aktif saat ini.</div>` : activePromos.map(p => `
+                <div class="p-5 rounded-2xl card-editorial flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2.5 py-1 rounded-lg bg-steamer/30 border border-ink font-mono text-xs font-bold">${escapeHtml(p.code)}</span>
+                      ${p.studentOnly ? `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-pandan text-white">KHUSUS MAHASISWA</span>` : `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sand border border-ink">UMUM</span>`}
+                    </div>
+                    <h3 class="font-bold text-base mt-3">${escapeHtml(p.name)}</h3>
+                    <p class="text-xs text-muted mt-1">${escapeHtml(p.description)}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-ink/15">
+                    <span class="font-mono font-bold text-chili text-sm">
+                      ${p.type === 'percent' ? `Diskon ${p.value}%` : `Potongan ${formatRupiah(p.value)}`}
+                    </span>
+                    <button onclick="copyToClipboard('${escapeHtml(p.code)}', 'Kode Voucher')" class="px-3 py-1 rounded-lg bg-bamboo border border-ink text-xs font-bold hover:bg-sand">
+                      Salin Kode
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Ulasan Pelanggan -->
+          <section class="space-y-4">
+            <h2 class="font-editorial text-2xl font-bold">Ulasan Pelanggan Terbaru</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${state.reviews.slice(0, 6).map(r => `
+                <div class="p-5 rounded-2xl card-editorial space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="font-bold text-sm">${escapeHtml(r.customerName)}</div>
+                    <div class="text-steamer text-sm tracking-tight">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                  </div>
+                  <p class="text-xs text-muted leading-relaxed">"${escapeHtml(r.comment)}"</p>
+                  <div class="text-[10px] font-mono text-muted">Pesanan #${escapeHtml(r.orderId)} • ${formatDateShort(r.createdAt)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMenuCard(m) {
+      const outOfStock = (Number(m.stock) || 0) <= 0;
+      return `
+        <div class="rounded-2xl card-editorial overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-36 border-b-1.5 border-ink overflow-hidden">
+              ${getMenuSVG(m.svgKey)}
+              ${m.popular ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-chili text-white text-[10px] font-mono font-bold border border-ink">POPULER</span>` : ''}
+            </div>
+            <div class="p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-muted">
+                <span>${escapeHtml(m.category)}</span>
+                <span class="${outOfStock ? 'text-chili font-bold' : 'text-pandan font-bold'}">
+                  ${outOfStock ? 'Habis' : `Stok: ${m.stock}`}
+                </span>
+              </div>
+              <h3 class="font-editorial font-bold text-base leading-snug">${escapeHtml(m.name)}</h3>
+              <p class="text-xs text-muted line-clamp-2 leading-relaxed">${escapeHtml(m.description)}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
+            <div class="font-mono font-bold text-sm text-ink">${formatRupiah(m.price)}</div>
+            <button ${outOfStock ? 'disabled' : ''} onclick="openVariantModal('${escapeHtml(m.id)}')" class="px-3.5 py-2 rounded-xl bg-ink text-cream btn-editorial text-xs font-bold">
+              ${outOfStock ? 'Habis' : '+ Pilih Varian'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCustomerCatalog() {
+      const categories = ['Semua', 'Dimsum Satuan', 'Paket Dimsum'];
+      const filtered = state.menus.filter(m => {
+        const matchCat = ui.catalogFilter === 'Semua' || m.category === ui.catalogFilter;
+        const q = ui.catalogSearch.trim().toLowerCase();
+        const matchQuery = !q || m.name.toLowerCase().includes(q) || m.description.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 class="font-editorial text-3xl font-extrabold">Katalog Dimsum &amp; Paket</h1>
+              <p class="text-xs text-muted mt-1">Pilih varian isi, saus pendamping, dan jumlah sesuai selera.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${categories.map(cat => `
+                <button onclick="setCatalogFilter('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border-1.5 border-ink transition ${ui.catalogFilter === cat ? 'bg-ink text-cream' : 'bg-cream text-ink hover:bg-sand'}">
+                  ${cat}
+                </button>
+              `).join('')}
+              <input type="text" value="${escapeHtml(ui.catalogSearch)}" oninput="setCatalogSearch(this.value)" placeholder="Cari dimsum..." class="px-3.5 py-2 rounded-xl text-xs input-editorial w-44 sm:w-52" />
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="p-10 rounded-2xl card-editorial text-center text-sm text-muted">
+              Menu tidak ditemukan. Coba kata kunci atau kategori lain.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${filtered.map(m => renderMenuCard(m)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openVariantModal(menuId) {
+      const menu = state.menus.find(m => m.id === menuId);
+      if (!menu) return;
+      const variants = Array.isArray(menu.variants) && menu.variants.length > 0 ? menu.variants : ['Original'];
+      const sauces = ['Chili Oil Homemade', 'Saus Kacang Gurih', 'Mentai Mayo', 'Tanpa Saus'];
+
+      openModal(`
+        <form onsubmit="submitAddToCart(event, '${escapeHtml(menu.id)}')" class="p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase text-pandan">${escapeHtml(menu.category)}</span>
+              <h3 class="font-editorial text-xl font-bold">${escapeHtml(menu.name)}</h3>
+              <div class="font-mono font-bold text-chili text-sm mt-0.5">${formatRupiah(menu.price)} • Stok ${menu.stock}</div>
+            </div>
+            <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold hover:bg-bamboo">✕</button>
+          </div>
+
+          <p class="text-xs text-muted leading-relaxed">${escapeHtml(menu.description)}</p>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Pilihan Varian</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${variants.map((v, idx) => `
+                <label class="flex items-center gap-2 p-2.5 rounded-xl bg-bamboo border border-ink/40 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-steamer/25">
+                  <input type="radio" name="variant" value="${escapeHtml(v)}" ${idx === 0 ? 'checked' : ''} class="accent-chili" />
+                  <span class="text-xs font-semibold">${escapeHtml(v)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Pilihan Saus</label>
+            <select id="modal-sauce" class="w-full px-3.5 py-2 rounded-xl text-xs input-editorial font-semibold">
+              ${sauces.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Jumlah</label>
+              <input id="modal-qty" type="number" min="1" max="${Math.max(1, menu.stock)}" value="1" class="w-full px-3 py-2 rounded-xl text-xs font-mono font-bold input-editorial" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-bold mb-1.5">Catatan (Opsional)</label>
+              <input id="modal-note" type="text" placeholder="Contoh: ekstra chili oil" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-bamboo btn-editorial text-xs font-bold">Batal</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">
+              + Masukkan ke Keranjang
+            </button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddToCart(event, menuId) {
+      event.preventDefault();
+      const menu = state.menus.find(m => m.id === menuId);
+      if (!menu) return;
+
+      const form = event.target;
+      const variant = form.querySelector('input[name="variant"]:checked')?.value || 'Original';
+      const sauce = document.getElementById('modal-sauce')?.value || 'Chili Oil Homemade';
+      const qty = Math.max(1, Math.min(menu.stock, parseInt(document.getElementById('modal-qty')?.value, 10) || 1));
+      const note = (document.getElementById('modal-note')?.value || '').trim();
+
+      const existing = state.cart.find(item =>
+        item.menuId === menu.id && item.variant === variant && item.sauce === sauce && item.note === note
+      );
+      if (existing) {
+        existing.qty = Math.min(menu.stock, existing.qty + qty);
+      } else {
+        state.cart.push({
+          cartKey: 'C-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          menuId: menu.id,
+          name: menu.name,
+          price: menu.price,
+          variant,
+          sauce,
+          note,
+          qty
+        });
+      }
+
+      saveState(state, false);
+      closeModal();
+      showToast(`${menu.name} (${variant}) ditambahkan ke keranjang!`, 'success');
+      renderApp();
+    }
+
+    function calculateCartTotals() {
+      const user = getCurrentUser();
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const isStudent = Boolean(user && user.isStudent);
+      const studentDiscount = isStudent ? Math.round(subtotal * (STUDENT_AUTO_DISCOUNT_PCT / 100)) : 0;
+
+      let voucherDiscount = 0;
+      let validVoucher = null;
+      if (state.session.appliedVoucher) {
+        const promo = state.promos.find(p => p.code.toUpperCase() === state.session.appliedVoucher.toUpperCase() && p.active);
+        if (promo && (!promo.studentOnly || isStudent)) {
+          validVoucher = promo;
+          if (promo.type === 'percent') {
+            voucherDiscount = Math.round((subtotal - studentDiscount) * (promo.value / 100));
+          } else {
+            voucherDiscount = Math.min(subtotal - studentDiscount, Number(promo.value) || 0);
+          }
+        }
+      }
+
+      const deliveryFee = ui.checkoutOrderType === 'Delivery Lokal' && state.cart.length > 0 ? DELIVERY_FEE : 0;
+      const total = Math.max(0, subtotal - studentDiscount - voucherDiscount + deliveryFee);
+      return { subtotal, studentDiscount, voucherDiscount, validVoucher, deliveryFee, total, isStudent };
+    }
+
+    function updateCartQty(cartKey, delta) {
+      const idx = state.cart.findIndex(i => i.cartKey === cartKey);
+      if (idx === -1) return;
+      const item = state.cart[idx];
+      const menu = state.menus.find(m => m.id === item.menuId);
+      const maxStock = menu ? menu.stock : 99;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (nextQty <= maxStock) {
+        item.qty = nextQty;
+      } else {
+        showToast(`Stok ${item.name} tersisa ${maxStock}.`, 'warning');
+      }
+      saveState(state, false);
+      renderApp();
+    }
+
+    function removeCartItem(cartKey) {
+      state.cart = state.cart.filter(i => i.cartKey !== cartKey);
+      saveState(state, false);
+      renderApp();
+    }
+
+    function handleVerifyStudent(event) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role === 'admin') return;
+      const campus = (document.getElementById('verify-campus')?.value || '').trim();
+      const nim = (document.getElementById('verify-nim')?.value || '').trim();
+      if (!campus || !nim) {
+        showToast('Isi nama kampus dan NIM Anda.', 'warning');
+        return;
+      }
+      user.isStudent = true;
+      user.campus = campus;
+      user.nim = nim;
+      saveState(state, true);
+      showToast('Status Mahasiswa terverifikasi! Diskon 15% otomatis aktif.', 'success');
+      renderApp();
+    }
+
+    function applyVoucherCode(event) {
+      event.preventDefault();
+      const code = (document.getElementById('voucher-input')?.value || '').trim().toUpperCase();
+      if (!code) return;
+      const promo = state.promos.find(p => p.code.toUpperCase() === code && p.active);
+      if (!promo) {
+        showToast('Kode voucher tidak ditemukan atau sudah nonaktif.', 'error');
+        return;
+      }
+      const user = getCurrentUser();
+      if (promo.studentOnly && !(user && user.isStudent)) {
+        showToast('Voucher ini khusus mahasiswa terverifikasi. Verifikasi status mahasiswa dulu di atas.', 'warning');
+        return;
+      }
+      state.session.appliedVoucher = promo.code;
+      saveState(state, false);
+      showToast(`Voucher ${promo.code} berhasil diterapkan!`, 'success');
+      renderApp();
+    }
+
+    function removeVoucherCode() {
+      state.session.appliedVoucher = null;
+      saveState(state, false);
+      renderApp();
+    }
+
+    function setOrderType(type) {
+      ui.checkoutOrderType = type;
+      renderApp();
+    }
+
+    function setPaymentMethod(method) {
+      ui.checkoutPayment = method;
+      ui.qrisConfirmed = false;
+      renderApp();
+    }
+
+    function toggleQrisConfirmed() {
+      ui.qrisConfirmed = !ui.qrisConfirmed;
+      renderApp();
+    }
+
+    function submitCheckoutOrder() {
+      const user = getCurrentUser();
+      if (!user || state.cart.length === 0) {
+        showToast('Keranjang belanja masih kosong.', 'warning');
+        return;
+      }
+
+      if (ui.checkoutOrderType === 'Delivery Lokal') {
+        const addr = (document.getElementById('checkout-address')?.value || ui.checkoutAddress || '').trim();
+        if (!addr) {
+          showToast('Masukkan alamat pengiriman lokal terlebih dahulu.', 'warning');
+          return;
+        }
+        ui.checkoutAddress = addr;
+      } else {
+        ui.checkoutPickupTime = document.getElementById('checkout-pickup-time')?.value || '15 menit lagi';
+      }
+
+      if (ui.checkoutPayment === 'QRIS' && !ui.qrisConfirmed) {
+        showToast('Centang konfirmasi sudah scan QRIS sebelum membuat pesanan.', 'warning');
+        return;
+      }
+
+      // Cek & kurangi stok produk jadi
+      for (const item of state.cart) {
+        const menu = state.menus.find(m => m.id === item.menuId);
+        if (!menu || menu.stock < item.qty) {
+          showToast(`Stok ${item.name} tidak mencukupi (tersisa ${menu ? menu.stock : 0}).`, 'error');
+          return;
+        }
+      }
+      state.cart.forEach(item => {
+        const menu = state.menus.find(m => m.id === item.menuId);
+        if (menu) menu.stock = Math.max(0, menu.stock - item.qty);
+      });
+
+      const totals = calculateCartTotals();
+      const newOrder = {
+        id: 'KKS-' + String(Math.floor(1000 + Math.random() * 9000)),
+        customerId: user.id,
+        customerName: user.name,
+        customerPhone: user.phone,
+        isStudentOrder: totals.isStudent,
+        orderType: ui.checkoutOrderType,
+        address: ui.checkoutOrderType === 'Delivery Lokal' ? ui.checkoutAddress : 'Ambil di Gerai KUKUS.CO',
+        pickupTime: ui.checkoutOrderType === 'Pick-up' ? ui.checkoutPickupTime : '',
+        paymentMethod: ui.checkoutPayment,
+        paymentStatus: ui.checkoutPayment === 'Tunai' ? 'Bayar di Tempat' : 'Menunggu Verifikasi',
+        status: 'Menunggu',
+        items: state.cart.map(i => ({
+          menuId: i.menuId,
+          name: i.name,
+          variant: i.variant,
+          sauce: i.sauce,
+          note: i.note,
+          price: i.price,
+          qty: i.qty
+        })),
+        subtotal: totals.subtotal,
+        studentDiscount: totals.studentDiscount,
+        voucherCode: totals.validVoucher ? totals.validVoucher.code : '',
+        voucherDiscount: totals.voucherDiscount,
+        deliveryFee: totals.deliveryFee,
+        total: totals.total,
+        reviewed: false,
+        createdAt: new Date().toISOString()
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      state.session.appliedVoucher = null;
+      ui.qrisConfirmed = false;
+      ui.customerTab = 'orders';
+      saveState(state, true);
+      showToast(`Pesanan #${newOrder.id} berhasil dibuat!`, 'success');
+      renderApp();
+    }
+
+    function renderCustomerCart() {
+      const user = getCurrentUser();
+      const totals = calculateCartTotals();
+
+      if (state.cart.length === 0) {
+        return `
+          <div class="max-w-xl mx-auto p-10 rounded-3xl card-editorial text-center space-y-4">
+            <div class="text-4xl">🥟</div>
+            <h2 class="font-editorial text-2xl font-bold">Keranjang Masih Kosong</h2>
+            <p class="text-xs text-muted">Yuk pilih dimsum kukus favorit atau paket hemat kampus dari katalog kami.</p>
+            <button onclick="setCustomerTab('catalog')" class="px-5 py-2.5 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">
+              Buka Katalog Dimsum
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kiri: Daftar Item & Promo Mahasiswa -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="rounded-2xl card-editorial p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-xl font-bold">Keranjang Pesanan (${state.cart.length} Item)</h2>
+                <button onclick="setCustomerTab('catalog')" class="text-xs font-bold text-chili hover:underline">+ Tambah Menu</button>
+              </div>
+              <div class="divide-y divide-ink/15">
+                ${state.cart.map(item => `
+                  <div class="py-3.5 flex items-start justify-between gap-3">
+                    <div class="space-y-0.5">
+                      <div class="font-bold text-sm">${escapeHtml(item.name)}</div>
+                      <div class="text-[11px] text-muted">Varian: <strong>${escapeHtml(item.variant)}</strong> • Saus: ${escapeHtml(item.sauce)}</div>
+                      ${item.note ? `<div class="text-[11px] italic text-muted">Catatan: "${escapeHtml(item.note)}"</div>` : ''}
+                      <div class="font-mono text-xs font-bold text-chili pt-1">${formatRupiah(item.price * item.qty)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="updateCartQty('${escapeHtml(item.cartKey)}', -1)" class="w-7 h-7 rounded-lg border border-ink bg-bamboo font-bold text-xs hover:bg-sand">−</button>
+                      <span class="w-7 text-center font-mono text-xs font-bold">${item.qty}</span>
+                      <button onclick="updateCartQty('${escapeHtml(item.cartKey)}', 1)" class="w-7 h-7 rounded-lg border border-ink bg-bamboo font-bold text-xs hover:bg-sand">+</button>
+                      <button onclick="removeCartItem('${escapeHtml(item.cartKey)}')" title="Hapus" class="ml-1 px-2 py-1 rounded-lg border border-chili/40 text-chili text-xs hover:bg-chili hover:text-white">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Verifikasi Promo Mahasiswa -->
+            <div class="rounded-2xl card-editorial p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-editorial text-lg font-bold">🎓 Promo Khusus Mahasiswa (-15%)</h3>
+                ${user.isStudent ? `<span class="px-2.5 py-0.5 rounded-full bg-pandan text-white text-[10px] font-mono font-bold">TERVERIFIKASI</span>` : ''}
+              </div>
+              ${user.isStudent ? `
+                <div class="p-3 rounded-xl bg-pandan/10 border border-pandan/40 text-xs text-pandan font-semibold">
+                  Akun mahasiswa aktif atas nama <strong>${escapeHtml(user.name)}</strong> (${escapeHtml(user.campus)} • NIM ${escapeHtml(user.nim)}). Potongan 15% otomatis diterapkan!
+                </div>
+              ` : `
+                <form onsubmit="handleVerifyStudent(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input id="verify-campus" type="text" required placeholder="Nama Kampus" class="px-3 py-2 rounded-xl text-xs input-editorial" />
+                  <input id="verify-nim" type="text" required placeholder="NIM Mahasiswa" class="px-3 py-2 rounded-xl text-xs input-editorial" />
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Verifikasi &amp; Klaim</button>
+                </form>
+              `}
+            </div>
+
+            <!-- Kode Voucher -->
+            <div class="rounded-2xl card-editorial p-5 space-y-3">
+              <h3 class="font-editorial text-lg font-bold">Kode Voucher Tambahan</h3>
+              ${totals.validVoucher ? `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-steamer/25 border border-ink text-xs">
+                  <span>Voucher <strong class="font-mono">${escapeHtml(totals.validVoucher.code)}</strong> aktif (${escapeHtml(totals.validVoucher.name)})</span>
+                  <button onclick="removeVoucherCode()" class="text-chili font-bold hover:underline">Hapus</button>
+                </div>
+              ` : `
+                <form onsubmit="applyVoucherCode(event)" class="flex gap-2">
+                  <input id="voucher-input" type="text" placeholder="Masukkan kode (cth: KUKUS10, MHS15, HEMAT5K)" class="flex-1 px-3.5 py-2 rounded-xl text-xs font-mono uppercase input-editorial" />
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-ink text-cream btn-editorial text-xs font-bold">Pakai</button>
+                </form>
+              `}
+            </div>
+          </div>
+
+          <!-- Kanan: Pilihan Pesanan, Pembayaran & Ringkasan Checkout -->
+          <div class="lg:col-span-5 rounded-2xl card-editorial p-5 space-y-5">
+            <h2 class="font-editorial text-xl font-bold">Checkout &amp; Pembayaran</h2>
+
+            <!-- Pilihan Pesanan: Delivery / Pick-up -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold">Pilihan Pesanan</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setOrderType('Delivery Lokal')" class="p-3 rounded-xl border-1.5 border-ink text-left transition ${ui.checkoutOrderType === 'Delivery Lokal' ? 'bg-ink text-cream' : 'bg-bamboo text-ink'}">
+                  <div class="text-xs font-bold">🛵 Delivery Lokal</div>
+                  <div class="text-[10px] opacity-80 font-mono">Ongkir ${formatRupiah(DELIVERY_FEE)}</div>
+                </button>
+                <button type="button" onclick="setOrderType('Pick-up')" class="p-3 rounded-xl border-1.5 border-ink text-left transition ${ui.checkoutOrderType === 'Pick-up' ? 'bg-ink text-cream' : 'bg-bamboo text-ink'}">
+                  <div class="text-xs font-bold">🛍️ Pick-up Gerai</div>
+                  <div class="text-[10px] opacity-80 font-mono">Gratis Ongkir</div>
+                </button>
+              </div>
+              ${ui.checkoutOrderType === 'Delivery Lokal' ? `
+                <div>
+                  <label class="block text-[11px] font-bold mb-1">Alamat Pengiriman</label>
+                  <textarea id="checkout-address" rows="2" oninput="ui.checkoutAddress = this.value" class="w-full px-3 py-2 rounded-xl text-xs input-editorial">${escapeHtml(ui.checkoutAddress)}</textarea>
+                </div>
+              ` : `
+                <div>
+                  <label class="block text-[11px] font-bold mb-1">Estimasi Waktu Ambil di Gerai</label>
+                  <select id="checkout-pickup-time" onchange="ui.checkoutPickupTime = this.value" class="w-full px-3 py-2 rounded-xl text-xs input-editorial font-semibold">
+                    ${['15 menit lagi', '30 menit lagi', '1 jam lagi', 'Sore ini (17.00 WITA)'].map(t => `<option value="${t}" ${ui.checkoutPickupTime === t ? 'selected' : ''}>${t}</option>`).join('')}
+                  </select>
+                </div>
+              `}
+            </div>
+
+            <!-- Metode Pembayaran -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold">Metode Pembayaran</label>
+              <div class="grid grid-cols-3 gap-2">
+                ${['QRIS', 'Transfer Bank', 'Tunai'].map(m => `
+                  <button type="button" onclick="setPaymentMethod('${m}')" class="py-2.5 px-2 rounded-xl border-1.5 border-ink text-xs font-bold transition ${ui.checkoutPayment === m ? 'bg-steamer text-ink' : 'bg-bamboo text-ink hover:bg-sand'}">
+                    ${m}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${ui.checkoutPayment === 'QRIS' ? `
+                <div class="p-4 rounded-xl bg-bamboo border border-ink/40 text-center space-y-2.5">
+                  <div class="text-[11px] font-mono font-bold">SCAN QRIS — KUKUS.CO UMKM</div>
+                  ${getQrisSVG()}
+                  <label class="flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer pt-1">
+                    <input type="checkbox" ${ui.qrisConfirmed ? 'checked' : ''} onchange="toggleQrisConfirmed()" class="w-4 h-4 accent-pandan" />
+                    <span>Saya sudah scan &amp; bayar via QRIS</span>
+                  </label>
+                </div>
+              ` : ui.checkoutPayment === 'Transfer Bank' ? `
+                <div class="p-3.5 rounded-xl bg-bamboo border border-ink/40 space-y-2 text-xs">
+                  <div class="font-bold">Rekening Resmi UMKM KUKUS.CO</div>
+                  <div class="flex items-center justify-between bg-cream p-2 rounded-lg border border-ink/20">
+                    <div>
+                      <div class="font-mono font-bold">BCA 7890-1234-56</div>
+                      <div class="text-[10px] text-muted">a.n. KUKUS CO DIMSUM UMKM</div>
+                    </div>
+                    <button type="button" onclick="copyToClipboard('7890123456', 'No. Rekening BCA')" class="px-2.5 py-1 rounded-md bg-ink text-cream text-[10px] font-bold">Salin</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="p-3 rounded-xl bg-bamboo border border-ink/40 text-xs text-muted">
+                  Bayar tunai langsung saat <strong>${ui.checkoutOrderType === 'Pick-up' ? 'pengambilan di gerai' : 'kurir tiba di alamat Anda (COD)'}</strong>.
+                </div>
+              `}
+            </div>
+
+            <!-- Rincian Total -->
+            <div class="pt-3 border-t border-ink/20 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-muted">Subtotal</span><span class="font-mono font-bold">${formatRupiah(totals.subtotal)}</span></div>
+              ${totals.studentDiscount > 0 ? `<div class="flex justify-between text-pandan"><span>Diskon Mahasiswa (15%)</span><span class="font-mono font-bold">-${formatRupiah(totals.studentDiscount)}</span></div>` : ''}
+              ${totals.voucherDiscount > 0 ? `<div class="flex justify-between text-pandan"><span>Voucher (${escapeHtml(totals.validVoucher.code)})</span><span class="font-mono font-bold">-${formatRupiah(totals.voucherDiscount)}</span></div>` : ''}
+              <div class="flex justify-between"><span class="text-muted">Ongkos Kirim</span><span class="font-mono font-bold">${totals.deliveryFee > 0 ? formatRupiah(totals.deliveryFee) : 'Gratis'}</span></div>
+              <div class="flex justify-between items-center pt-2.5 border-t border-ink/20 text-base">
+                <span class="font-bold">Total Bayar</span>
+                <span class="font-mono font-extrabold text-chili">${formatRupiah(totals.total)}</span>
+              </div>
+            </div>
+
+            <button onclick="submitCheckoutOrder()" class="w-full py-3.5 rounded-xl bg-chili text-white btn-editorial text-sm font-bold">
+              Buat Pesanan Sekarang &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrderProgress(order) {
+      if (order.status === 'Ditolak') {
+        return `<div class="p-2.5 rounded-xl bg-chili/10 border border-chili text-chili text-xs font-bold">Pesanan ini ditolak oleh pengelola gerai.</div>`;
+      }
+      const step3Label = order.orderType === 'Pick-up' ? 'Siap Diambil' : 'Dikirim';
+      const steps = ['Menunggu', 'Diproses', step3Label, 'Selesai'];
+      const currentIdx = order.status === 'Selesai' ? 3 :
+        (order.status === 'Siap Diambil' || order.status === 'Dikirim') ? 2 :
+        order.status === 'Diproses' ? 1 : 0;
+
+      return `
+        <div class="grid grid-cols-4 gap-1.5 pt-2">
+          ${steps.map((step, i) => `
+            <div class="space-y-1">
+              <div class="h-2 rounded-full border border-ink ${i <= currentIdx ? 'bg-pandan' : 'bg-bamboo'}"></div>
+              <div class="text-[10px] font-mono ${i <= currentIdx ? 'font-bold text-ink' : 'text-muted'}">${step}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCustomerOrders() {
+      const user = getCurrentUser();
+      const myOrders = state.orders.filter(o => o.customerId === user.id);
+
+      return `
+        <div class="space-y-5">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-3xl font-extrabold">Status &amp; Riwayat Pesanan</h1>
+              <p class="text-xs text-muted mt-1">Pantau proses pesanan secara real-time, pesan ulang, atau beri ulasan.</p>
+            </div>
+            <button onclick="setCustomerTab('catalog')" class="px-4 py-2 rounded-xl bg-ink text-cream btn-editorial text-xs font-bold">
+              + Pesan Lagi
+            </button>
+          </div>
+
+          ${myOrders.length === 0 ? `
+            <div class="p-10 rounded-2xl card-editorial text-center text-sm text-muted">
+              Belum ada riwayat pesanan. Mulai pesan dimsum hangat sekarang!
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${myOrders.map(o => `
+                <div class="rounded-2xl card-editorial p-5 space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono font-bold text-sm">#${escapeHtml(o.id)}</span>
+                        ${getStatusBadge(o.status)}
+                        ${getPaymentBadge(o.paymentStatus)}
+                      </div>
+                      <div class="text-[11px] text-muted mt-1">
+                        ${formatDateTime(o.createdAt)} • <strong>${escapeHtml(o.orderType)}</strong> • ${escapeHtml(o.paymentMethod)}
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-mono font-extrabold text-base text-chili">${formatRupiah(o.total)}</div>
+                      <div class="text-[10px] text-muted">${o.items.reduce((s, i) => s + i.qty, 0)} item</div>
+                    </div>
+                  </div>
+
+                  ${renderOrderProgress(o)}
+
+                  <div class="p-3.5 rounded-xl bg-bamboo border border-ink/20 space-y-1.5 text-xs">
+                    ${o.items.map(i => `
+                      <div class="flex justify-between gap-2">
+                        <span><strong>${i.qty}x</strong> ${escapeHtml(i.name)} <span class="text-muted">(${escapeHtml(i.variant)}, ${escapeHtml(i.sauce)})</span></span>
+                        <span class="font-mono font-semibold">${formatRupiah(i.price * i.qty)}</span>
+                      </div>
+                    `).join('')}
+                    <div class="pt-1.5 mt-1.5 border-t border-ink/15 text-[11px] text-muted">
+                      ${o.orderType === 'Delivery Lokal' ? `Alamat: ${escapeHtml(o.address)}` : `Pick-up Gerai (${escapeHtml(o.pickupTime || 'Segera')})`}
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-end gap-2">
+                    <button onclick="reorderItems('${escapeHtml(o.id)}')" class="px-3.5 py-2 rounded-xl bg-bamboo btn-editorial text-xs font-bold">
+                      ↻ Pesan Ulang
+                    </button>
+                    ${o.status === 'Selesai' && !o.reviewed ? `
+                      <button onclick="openReviewModal('${escapeHtml(o.id)}')" class="px-3.5 py-2 rounded-xl bg-steamer text-ink btn-editorial text-xs font-bold">
+                        ★ Beri Ulasan
+                      </button>
+                    ` : o.reviewed ? `
+                      <span class="px-3 py-1.5 rounded-xl bg-pandan/15 text-pandan text-xs font-bold border border-pandan/40">✓ Sudah Diulas</span>
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function reorderItems(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      let addedCount = 0;
+      order.items.forEach(item => {
+        const menu = state.menus.find(m => m.id === item.menuId);
+        if (menu && menu.stock > 0) {
+          state.cart.push({
+            cartKey: 'C-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+            menuId: menu.id,
+            name: menu.name,
+            price: menu.price,
+            variant: item.variant,
+            sauce: item.sauce,
+            note: item.note || '',
+            qty: Math.min(menu.stock, item.qty)
+          });
+          addedCount++;
+        }
+      });
+      if (addedCount === 0) {
+        showToast('Menu pada pesanan tersebut sedang habis stok.', 'warning');
+        return;
+      }
+      ui.customerTab = 'cart';
+      saveState(state, false);
+      showToast(`${addedCount} item dimasukkan kembali ke keranjang!`, 'success');
+      renderApp();
+    }
+
+    function openReviewModal(orderId) {
+      openModal(`
+        <form onsubmit="submitReview(event, '${escapeHtml(orderId)}')" class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold">Beri Ulasan Pesanan #${escapeHtml(orderId)}</h3>
+            <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Penilaian Produk &amp; Pelayanan</label>
+            <select id="review-rating" class="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold input-editorial">
+              <option value="5">★★★★★ — Sangat Memuaskan (5/5)</option>
+              <option value="4">★★★★☆ — Enak &amp; Cepat (4/5)</option>
+              <option value="3">★★★☆☆ — Cukup Baik (3/5)</option>
+              <option value="2">★★☆☆☆ — Perlu Perbaikan (2/5)</option>
+              <option value="1">★☆☆☆☆ — Kurang Memuaskan (1/5)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Komentar Anda</label>
+            <textarea id="review-comment" rows="3" required placeholder="Ceritakan rasa dimsum, saus, atau kecepatan pengiriman..." class="w-full px-3.5 py-2.5 rounded-xl text-xs input-editorial"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Kirim Ulasan</button>
+        </form>
+      `);
+    }
+
+    function submitReview(event, orderId) {
+      event.preventDefault();
+      const user = getCurrentUser();
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order || !user) return;
+      const rating = parseInt(document.getElementById('review-rating')?.value, 10) || 5;
+      const comment = (document.getElementById('review-comment')?.value || '').trim();
+      if (!comment) return;
+
+      state.reviews.unshift({
+        id: 'REV-' + String(Date.now()).slice(-4),
+        orderId: order.id,
+        customerName: user.name,
+        rating,
+        comment,
+        createdAt: new Date().toISOString()
+      });
+      order.reviewed = true;
+      saveState(state, true);
+      closeModal();
+      showToast('Terima kasih! Ulasan Anda sudah tampil di Beranda.', 'success');
+      renderApp();
+    }
+
+    /* =========================================================================
+     * 6. FITUR ADMIN (PEMILIK / PENGELOLA UMKM) — 10 MODUL LENGKAP
+     * ========================================================================= */
+    function setAdminTab(tab) {
+      ui.adminTab = tab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function renderAdminLayout() {
+      const pendingOrdersCount = state.orders.filter(o => o.status === 'Menunggu').length;
+      const lowRawCount = state.rawMaterials.filter(r => r.stock <= r.minStock).length;
+
+      const navItems = [
+        { id: 'dashboard', label: 'Dashboard Admin', icon: '📊' },
+        { id: 'orders', label: 'Pesanan Real-Time', icon: '🧾', badge: pendingOrdersCount },
+        { id: 'payments', label: 'Pembayaran', icon: '💳' },
+        { id: 'menu', label: 'Manajemen Menu', icon: '🥟' },
+        { id: 'raw', label: 'Stok Bahan Baku', icon: '🥩', badge: lowRawCount, badgeColor: 'bg-steamer text-ink' },
+        { id: 'finished', label: 'Produk Jadi', icon: '📦' },
+        { id: 'sales', label: 'Laporan Penjualan', icon: '📈' },
+        { id: 'finance', label: 'Laporan Keuangan', icon: '💰' },
+        { id: 'promo', label: 'Manajemen Promo', icon: '🏷️' },
+        { id: 'customers', label: 'Data Pelanggan', icon: '👥' }
+      ];
+
+      let content = '';
+      switch (ui.adminTab) {
+        case 'orders': content = renderAdminOrders(); break;
+        case 'payments': content = renderAdminPayments(); break;
+        case 'menu': content = renderAdminMenu(); break;
+        case 'raw': content = renderAdminRawMaterials(); break;
+        case 'finished': content = renderAdminFinishedGoods(); break;
+        case 'sales': content = renderAdminSales(); break;
+        case 'finance': content = renderAdminFinance(); break;
+        case 'promo': content = renderAdminPromos(); break;
+        case 'customers': content = renderAdminCustomers(); break;
+        default: content = renderAdminDashboard();
+      }
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Sidebar Navigasi Admin -->
+          <aside class="lg:col-span-3 space-y-4">
+            <div class="rounded-2xl card-editorial p-3 space-y-1">
+              <div class="px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-muted">
+                Panel Pengelola UMKM
+              </div>
+              <div class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0">
+                ${navItems.map(item => `
+                  <button onclick="setAdminTab('${item.id}')" class="shrink-0 lg:w-full px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between gap-2 transition ${ui.adminTab === item.id ? 'bg-ink text-cream' : 'text-ink hover:bg-bamboo'}">
+                    <span class="flex items-center gap-2 whitespace-nowrap">
+                      <span>${item.icon}</span>
+                      <span>${item.label}</span>
+                    </span>
+                    ${item.badge ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${item.badgeColor || 'bg-chili text-white'}">${item.badge}</span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Utilitas Data & Demo -->
+            <div class="rounded-2xl card-editorial p-4 space-y-2.5">
+              <div class="text-[11px] font-mono font-bold uppercase text-muted">Utilitas Database</div>
+              <button onclick="exportDataJSON()" class="w-full py-2 px-3 rounded-xl bg-bamboo btn-editorial text-xs font-bold text-left">
+                ⬇ Export Data JSON
+              </button>
+              <button onclick="confirmResetDemo()" class="w-full py-2 px-3 rounded-xl bg-cream border border-chili text-chili hover:bg-chili hover:text-white transition text-xs font-bold text-left">
+                ↺ Reset Data Demo
+              </button>
+            </div>
+          </aside>
+
+          <!-- Konten Modul Admin -->
+          <section class="lg:col-span-9 space-y-6 min-w-0">
+            ${content}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAdminDashboard() {
+      const todayOrders = state.orders.filter(o => isToday(o.createdAt));
+      const todaySales = todayOrders.filter(o => o.status !== 'Ditolak').reduce((s, o) => s + o.total, 0);
+      const totalProductsAvailable = state.menus.reduce((s, m) => s + (Number(m.stock) || 0), 0);
+      const processingOrders = state.orders.filter(o => ['Menunggu', 'Diproses', 'Siap Diambil', 'Dikirim'].includes(o.status)).length;
+      const lowRawList = state.rawMaterials.filter(r => r.stock <= r.minStock);
+
+      // Top Selling Menu
+      const soldMap = {};
+      state.orders.filter(o => o.status !== 'Ditolak').forEach(o => {
+        o.items.forEach(i => {
+          soldMap[i.name] = (soldMap[i.name] || 0) + i.qty;
+        });
+      });
+      const topSelling = Object.entries(soldMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      // Sales Overview 7 hari terakhir
+      const chartDays = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const label = d.toLocaleDateString('id-ID', { weekday: 'short' });
+        const total = state.orders
+          .filter(o => o.status !== 'Ditolak' && new Date(o.createdAt).toDateString() === d.toDateString())
+          .reduce((s, o) => s + o.total, 0);
+        chartDays.push({ label, total });
+      }
+      const maxVal = Math.max(100000, ...chartDays.map(c => c.total));
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h1 class="font-editorial text-3xl font-extrabold">Dashboard UMKM Dimsum</h1>
+            <p class="text-xs text-muted mt-1">Ringkasan operasional harian, tren penjualan, produk terlaris, dan peringatan stok.</p>
+          </div>
+
+          <!-- 4 Kartu Metrik Utama Sesuai Dokumen S1.pdf -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs font-bold text-muted">Pesanan Hari Ini</div>
+              <div class="font-mono text-2xl sm:text-3xl font-extrabold text-ink mt-1">${todayOrders.length}</div>
+              <div class="text-[10px] font-mono text-pandan mt-1">Total semua: ${state.orders.length}</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs font-bold text-muted">Penjualan Hari Ini</div>
+              <div class="font-mono text-xl sm:text-2xl font-extrabold text-chili mt-1">${formatRupiah(todaySales)}</div>
+              <div class="text-[10px] font-mono text-muted mt-1">Omzet aktif harian</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs font-bold text-muted">Produk Tersedia</div>
+              <div class="font-mono text-2xl sm:text-3xl font-extrabold text-pandan mt-1">${totalProductsAvailable}</div>
+              <div class="text-[10px] font-mono text-muted mt-1">${state.menus.length} varian &amp; paket</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs font-bold text-muted">Pesanan Diproses</div>
+              <div class="font-mono text-2xl sm:text-3xl font-extrabold text-steamer mt-1">${processingOrders}</div>
+              <div class="text-[10px] font-mono text-chili mt-1">Perlu dipantau</div>
+            </div>
+          </div>
+
+          <!-- Grafik Sales Overview & Top Selling -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 rounded-2xl card-editorial p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-lg font-bold">Sales Overview (7 Hari Terakhir)</h2>
+                <button onclick="setAdminTab('sales')" class="text-xs font-bold text-chili hover:underline">Laporan Lengkap &rarr;</button>
+              </div>
+              <div class="h-44 flex items-end justify-between gap-2 pt-4">
+                ${chartDays.map(c => {
+                  const pct = Math.max(8, Math.round((c.total / maxVal) * 100));
+                  return `
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="text-[9px] font-mono text-muted">${c.total > 0 ? Math.round(c.total / 1000) + 'k' : '0'}</div>
+                      <div class="w-full max-w-[36px] rounded-t-lg border-1.5 border-ink ${c.total > 0 ? 'bg-chili' : 'bg-bamboo'}" style="height:${pct}%"></div>
+                      <div class="text-[10px] font-mono font-bold">${c.label}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl card-editorial p-5 space-y-3">
+              <h2 class="font-editorial text-lg font-bold">Menu Terlaris (Top Selling)</h2>
+              <div class="space-y-2.5">
+                ${topSelling.length === 0 ? `<div class="text-xs text-muted">Belum ada data penjualan.</div>` : topSelling.map(([name, qty], i) => `
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-bamboo border border-ink/20 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-md bg-ink text-cream font-mono text-[10px] font-bold flex items-center justify-center">${i + 1}</span>
+                      <span class="font-bold">${escapeHtml(name)}</span>
+                    </div>
+                    <span class="font-mono font-bold text-pandan">${qty} porsi</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Pesanan Terbaru & Peringatan Stok Menipis -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 rounded-2xl card-editorial p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-lg font-bold">Daftar Pesanan Terbaru</h2>
+                <button onclick="setAdminTab('orders')" class="text-xs font-bold text-chili hover:underline">Kelola Semua &rarr;</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="border-b border-ink/20 text-[10px] font-mono uppercase text-muted">
+                    <tr>
+                      <th class="py-2">Pelanggan</th>
+                      <th class="py-2">Pesanan</th>
+                      <th class="py-2">Total</th>
+                      <th class="py-2">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-ink/10">
+                    ${state.orders.slice(0, 5).map(o => `
+                      <tr>
+                        <td class="py-2.5 font-bold">${escapeHtml(o.customerName)}</td>
+                        <td class="py-2.5 text-muted">${escapeHtml(o.items[0]?.name || '-')}${o.items.length > 1 ? ` +${o.items.length - 1}` : ''}</td>
+                        <td class="py-2.5 font-mono font-bold">${formatRupiah(o.total)}</td>
+                        <td class="py-2.5">${getStatusBadge(o.status)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl card-editorial p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-lg font-bold">Peringatan Bahan Baku</h2>
+                <button onclick="setAdminTab('raw')" class="text-xs font-bold text-chili hover:underline">Restock &rarr;</button>
+              </div>
+              ${lowRawList.length === 0 ? `
+                <div class="p-4 rounded-xl bg-pandan/10 border border-pandan/40 text-xs text-pandan font-semibold">
+                  ✓ Semua persediaan bahan baku dalam kondisi aman.
+                </div>
+              ` : `
+                <div class="space-y-2">
+                  ${lowRawList.map(r => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-chili/10 border border-chili/40 text-xs">
+                      <div>
+                        <div class="font-bold text-ink">${escapeHtml(r.name)}</div>
+                        <div class="text-[10px] text-chili font-mono">Batas aman: ${r.minStock} ${escapeHtml(r.unit)}</div>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-md bg-chili text-white font-mono text-[11px] font-bold">
+                        ${r.stock} ${escapeHtml(r.unit)}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAdminOrderFilter(status) {
+      ui.adminOrderFilter = status;
+      renderApp();
+    }
+
+    function setAdminOrderSearch(val) {
+      ui.adminOrderSearch = val;
+      renderApp();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      if (newStatus === 'Selesai' && order.paymentMethod === 'Tunai') {
+        order.paymentStatus = 'Lunas';
+      }
+      saveState(state, true);
+      showToast(`Status pesanan #${orderId} diperbarui ke "${newStatus}".`, 'success');
+      renderApp();
+    }
+
+    function renderAdminOrders() {
+      const statuses = ['Semua', 'Menunggu', 'Diproses', 'Siap Diambil', 'Dikirim', 'Selesai', 'Ditolak'];
+      const filtered = state.orders.filter(o => {
+        const matchStatus = ui.adminOrderFilter === 'Semua' || o.status === ui.adminOrderFilter;
+        const q = ui.adminOrderSearch.trim().toLowerCase();
+        const matchQ = !q || o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-2xl font-extrabold">Pesanan Real-Time &amp; Pengelolaan</h1>
+              <p class="text-xs text-muted">Terima, tolak, dan perbarui progres pesanan langsung ke layar pelanggan.</p>
+            </div>
+            <input type="text" value="${escapeHtml(ui.adminOrderSearch)}" oninput="setAdminOrderSearch(this.value)" placeholder="Cari #ID atau nama..." class="px-3.5 py-2 rounded-xl text-xs input-editorial w-full sm:w-52" />
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${statuses.map(st => `
+              <button onclick="setAdminOrderFilter('${st}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-ink ${ui.adminOrderFilter === st ? 'bg-ink text-cream' : 'bg-cream text-ink hover:bg-sand'}">
+                ${st}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-4">
+            ${filtered.length === 0 ? `<div class="p-8 rounded-2xl card-editorial text-center text-xs text-muted">Tidak ada pesanan pada filter ini.</div>` : filtered.map(o => {
+              const nextShipStatus = o.orderType === 'Pick-up' ? 'Siap Diambil' : 'Dikirim';
+              return `
+                <div class="rounded-2xl card-editorial p-5 space-y-3">
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono font-bold text-sm">#${escapeHtml(o.id)}</span>
+                        ${getStatusBadge(o.status)}
+                        ${getPaymentBadge(o.paymentStatus)}
+                        ${o.isStudentOrder ? `<span class="px-2 py-0.5 rounded-md bg-pandan/15 text-pandan text-[10px] font-mono font-bold">🎓 MHS</span>` : ''}
+                      </div>
+                      <div class="text-xs font-bold mt-1.5">${escapeHtml(o.customerName)} <span class="font-normal text-muted">• ${escapeHtml(o.customerPhone)}</span></div>
+                      <div class="text-[11px] text-muted">${formatDateTime(o.createdAt)} • <strong>${escapeHtml(o.orderType)}</strong> (${escapeHtml(o.address)})</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-mono font-extrabold text-base text-chili">${formatRupiah(o.total)}</div>
+                      <div class="text-[11px] font-mono text-muted">${escapeHtml(o.paymentMethod)}</div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-bamboo border border-ink/20 text-xs space-y-1">
+                    ${o.items.map(i => `
+                      <div class="flex justify-between gap-2">
+                        <span><strong>${i.qty}x</strong> ${escapeHtml(i.name)} (${escapeHtml(i.variant)} • ${escapeHtml(i.sauce)})${i.note ? ` — <em>"${escapeHtml(i.note)}"</em>` : ''}</span>
+                        <span class="font-mono">${formatRupiah(i.price * i.qty)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    ${o.status === 'Menunggu' ? `
+                      <button onclick="updateOrderStatus('${escapeHtml(o.id)}', 'Diproses')" class="px-3.5 py-2 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">✓ Terima &amp; Proses</button>
+                      <button onclick="updateOrderStatus('${escapeHtml(o.id)}', 'Ditolak')" class="px-3.5 py-2 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">✕ Tolak</button>
+                    ` : ''}
+                    ${o.status === 'Diproses' ? `
+                      <button onclick="updateOrderStatus('${escapeHtml(o.id)}', '${nextShipStatus}')" class="px-3.5 py-2 rounded-xl bg-steamer text-ink btn-editorial text-xs font-bold">
+                        ${o.orderType === 'Pick-up' ? '🛍️ Tandai Siap Diambil' : '🛵 Kirim Pesanan'}
+                      </button>
+                    ` : ''}
+                    ${(o.status === 'Siap Diambil' || o.status === 'Dikirim') ? `
+                      <button onclick="updateOrderStatus('${escapeHtml(o.id)}', 'Selesai')" class="px-3.5 py-2 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">✓ Tandai Selesai</button>
+                    ` : ''}
+                    ${o.paymentStatus !== 'Lunas' && o.status !== 'Ditolak' ? `
+                      <button onclick="togglePaymentStatus('${escapeHtml(o.id)}', 'Lunas')" class="ml-auto px-3 py-1.5 rounded-xl bg-bamboo border border-ink text-xs font-bold hover:bg-sand">
+                        💳 Konfirmasi Lunas
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePaymentStatus(orderId, newPayStatus) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.paymentStatus = newPayStatus;
+      saveState(state, true);
+      showToast(`Pembayaran #${orderId} diubah menjadi "${newPayStatus}".`, 'success');
+      renderApp();
+    }
+
+    function renderAdminPayments() {
+      const lunasTotal = state.orders.filter(o => o.paymentStatus === 'Lunas').reduce((s, o) => s + o.total, 0);
+      const pendingCount = state.orders.filter(o => o.paymentStatus !== 'Lunas' && o.status !== 'Ditolak').length;
+
+      return `
+        <div class="space-y-5">
+          <div>
+            <h1 class="font-editorial text-2xl font-extrabold">Manajemen Pembayaran</h1>
+            <p class="text-xs text-muted">Verifikasi bukti pembayaran QRIS, Transfer Bank, dan Tunai pelanggan.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Total Pembayaran Lunas</div>
+              <div class="font-mono text-2xl font-extrabold text-pandan mt-1">${formatRupiah(lunasTotal)}</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Menunggu Verifikasi / COD</div>
+              <div class="font-mono text-2xl font-extrabold text-steamer mt-1">${pendingCount} Transaksi</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl card-editorial overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-bamboo border-b border-ink text-[10px] font-mono uppercase">
+                  <tr>
+                    <th class="p-3.5">Pesanan</th>
+                    <th class="p-3.5">Pelanggan</th>
+                    <th class="p-3.5">Metode</th>
+                    <th class="p-3.5">Nominal</th>
+                    <th class="p-3.5">Status</th>
+                    <th class="p-3.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ink/15">
+                  ${state.orders.map(o => `
+                    <tr>
+                      <td class="p-3.5 font-mono font-bold">#${escapeHtml(o.id)}</td>
+                      <td class="p-3.5">${escapeHtml(o.customerName)}</td>
+                      <td class="p-3.5 font-semibold">${escapeHtml(o.paymentMethod)}</td>
+                      <td class="p-3.5 font-mono font-bold">${formatRupiah(o.total)}</td>
+                      <td class="p-3.5">${getPaymentBadge(o.paymentStatus)}</td>
+                      <td class="p-3.5 text-right">
+                        ${o.paymentStatus === 'Lunas' ? `
+                          <button onclick="togglePaymentStatus('${escapeHtml(o.id)}', 'Belum Bayar')" class="px-2.5 py-1 rounded-lg border border-chili text-chili text-[11px] font-bold hover:bg-chili hover:text-white">Batalkan Lunas</button>
+                        ` : `
+                          <button onclick="togglePaymentStatus('${escapeHtml(o.id)}', 'Lunas')" class="px-3 py-1.5 rounded-lg bg-pandan text-white btn-editorial text-[11px] font-bold">Konfirmasi Lunas</button>
+                        `}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminMenu() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-2xl font-extrabold">Manajemen Menu Dimsum</h1>
+              <p class="text-xs text-muted">Tambah, ubah harga, atur badge populer, atau hapus menu katalog.</p>
+            </div>
+            <button onclick="openMenuFormModal()" class="px-4 py-2.5 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">+ Tambah Menu Baru</button>
+          </div>
+
+          <div class="rounded-2xl card-editorial overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-bamboo border-b border-ink text-[10px] font-mono uppercase">
+                  <tr>
+                    <th class="p-3.5">Menu</th>
+                    <th class="p-3.5">Kategori</th>
+                    <th class="p-3.5">Harga</th>
+                    <th class="p-3.5">Stok</th>
+                    <th class="p-3.5">Populer</th>
+                    <th class="p-3.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ink/15">
+                  ${state.menus.map(m => `
+                    <tr>
+                      <td class="p-3.5">
+                        <div class="font-bold">${escapeHtml(m.name)}</div>
+                        <div class="text-[11px] text-muted truncate max-w-xs">${escapeHtml(m.description)}</div>
+                      </td>
+                      <td class="p-3.5 font-mono text-[11px]">${escapeHtml(m.category)}</td>
+                      <td class="p-3.5 font-mono font-bold">${formatRupiah(m.price)}</td>
+                      <td class="p-3.5 font-mono font-bold ${m.stock <= 5 ? 'text-chili' : 'text-pandan'}">${m.stock}</td>
+                      <td class="p-3.5">
+                        <button onclick="toggleMenuPopular('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border border-ink ${m.popular ? 'bg-steamer text-ink' : 'bg-bamboo text-muted'}">
+                          ${m.popular ? '★ Populer' : 'Biasa'}
+                        </button>
+                      </td>
+                      <td class="p-3.5 text-right space-x-1.5 whitespace-nowrap">
+                        <button onclick="openMenuFormModal('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg bg-bamboo border border-ink font-bold text-[11px] hover:bg-sand">Edit</button>
+                        <button onclick="deleteMenu('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg border border-chili text-chili font-bold text-[11px] hover:bg-chili hover:text-white">Hapus</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMenuFormModal(menuId = null) {
+      const m = menuId ? state.menus.find(x => x.id === menuId) : null;
+      openModal(`
+        <form onsubmit="saveMenuForm(event, '${m ? escapeHtml(m.id) : ''}')" class="p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold">${m ? 'Edit Menu Dimsum' : 'Tambah Menu Dimsum Baru'}</h3>
+            <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nama Menu</label>
+            <input id="mf-name" type="text" required value="${m ? escapeHtml(m.name) : ''}" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Kategori</label>
+              <select id="mf-cat" class="w-full px-3 py-2 rounded-xl text-xs input-editorial">
+                <option value="Dimsum Satuan" ${m && m.category === 'Dimsum Satuan' ? 'selected' : ''}>Dimsum Satuan</option>
+                <option value="Paket Dimsum" ${m && m.category === 'Paket Dimsum' ? 'selected' : ''}>Paket Dimsum</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Ilustrasi</label>
+              <select id="mf-svg" class="w-full px-3 py-2 rounded-xl text-xs input-editorial">
+                ${['ayam', 'udang', 'mentai', 'keju', 'nori', 'paket_hemat', 'paket_mhs', 'paket_keluarga'].map(k => `<option value="${k}" ${m && m.svgKey === k ? 'selected' : ''}>${k}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Harga (Rp)</label>
+              <input id="mf-price" type="number" min="1000" required value="${m ? m.price : 20000}" class="w-full px-3 py-2 rounded-xl text-xs font-mono input-editorial" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Stok Produk Jadi</label>
+              <input id="mf-stock" type="number" min="0" required value="${m ? m.stock : 20}" class="w-full px-3 py-2 rounded-xl text-xs font-mono input-editorial" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Pilihan Varian (pisahkan dengan koma)</label>
+            <input id="mf-variants" type="text" value="${m ? escapeHtml((m.variants || []).join(', ')) : 'Original, Pedas, Extra Saus'}" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Deskripsi</label>
+            <textarea id="mf-desc" rows="2" required class="w-full px-3 py-2 rounded-xl text-xs input-editorial">${m ? escapeHtml(m.description) : ''}</textarea>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold">
+            <input id="mf-pop" type="checkbox" ${m && m.popular ? 'checked' : ''} class="accent-chili" />
+            <span>Tampilkan di Menu Populer Beranda</span>
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Simpan Menu</button>
+        </form>
+      `);
+    }
+
+    function saveMenuForm(event, existingId) {
+      event.preventDefault();
+      const name = (document.getElementById('mf-name')?.value || '').trim();
+      const category = document.getElementById('mf-cat')?.value || 'Dimsum Satuan';
+      const svgKey = document.getElementById('mf-svg')?.value || 'ayam';
+      const price = Math.max(1000, parseInt(document.getElementById('mf-price')?.value, 10) || 15000);
+      const stock = Math.max(0, parseInt(document.getElementById('mf-stock')?.value, 10) || 0);
+      const variants = (document.getElementById('mf-variants')?.value || 'Original').split(',').map(v => v.trim()).filter(Boolean);
+      const description = (document.getElementById('mf-desc')?.value || '').trim();
+      const popular = Boolean(document.getElementById('mf-pop')?.checked);
+
+      if (existingId) {
+        const m = state.menus.find(x => x.id === existingId);
+        if (m) Object.assign(m, { name, category, svgKey, price, stock, variants, description, popular });
+      } else {
+        state.menus.push({
+          id: 'MN-' + String(Date.now()).slice(-4),
+          name, category, svgKey, price, stock, variants, description, popular
+        });
+      }
+      saveState(state, true);
+      closeModal();
+      showToast('Data menu berhasil disimpan!', 'success');
+      renderApp();
+    }
+
+    function toggleMenuPopular(menuId) {
+      const m = state.menus.find(x => x.id === menuId);
+      if (!m) return;
+      m.popular = !m.popular;
+      saveState(state, true);
+      renderApp();
+    }
+
+    function deleteMenu(menuId) {
+      state.menus = state.menus.filter(x => x.id !== menuId);
+      saveState(state, true);
+      showToast('Menu berhasil dihapus.', 'info');
+      renderApp();
+    }
+
+    function renderAdminRawMaterials() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-2xl font-extrabold">Manajemen Stok Bahan Baku</h1>
+              <p class="text-xs text-muted">Pantau persediaan ayam, udang, tepung, kulit dimsum, dan bahan operasional.</p>
+            </div>
+            <button onclick="openAddRawModal()" class="px-4 py-2.5 rounded-xl bg-ink text-cream btn-editorial text-xs font-bold">+ Tambah Bahan Baku</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.rawMaterials.map(r => {
+              const isLow = r.stock <= r.minStock;
+              return `
+                <div class="p-4 rounded-2xl card-editorial flex items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm">${escapeHtml(r.name)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border border-ink ${isLow ? 'bg-chili text-white' : 'bg-pandan text-white'}">
+                        ${isLow ? 'Menipis' : 'Aman'}
+                      </span>
+                    </div>
+                    <div class="text-[11px] font-mono text-muted mt-1">Stok: <strong class="text-ink">${r.stock} ${escapeHtml(r.unit)}</strong> • Min: ${r.minStock} ${escapeHtml(r.unit)}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="adjustRawStock('${escapeHtml(r.id)}', -1)" class="w-8 h-8 rounded-lg bg-bamboo border border-ink font-bold text-xs hover:bg-sand">−1</button>
+                    <button onclick="adjustRawStock('${escapeHtml(r.id)}', 1)" class="w-8 h-8 rounded-lg bg-pandan text-white border border-ink font-bold text-xs">+1</button>
+                    <button onclick="deleteRawMaterial('${escapeHtml(r.id)}')" class="w-8 h-8 rounded-lg border border-chili/40 text-chili text-xs hover:bg-chili hover:text-white">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function adjustRawStock(id, delta) {
+      const r = state.rawMaterials.find(x => x.id === id);
+      if (!r) return;
+      r.stock = Math.max(0, Math.round((Number(r.stock) + delta) * 10) / 10);
+      saveState(state, true);
+      renderApp();
+    }
+
+    function openAddRawModal() {
+      openModal(`
+        <form onsubmit="saveNewRawMaterial(event)" class="p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold">Tambah Bahan Baku</h3>
+            <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nama Bahan</label>
+            <input id="rm-name" type="text" required placeholder="Contoh: Minyak Wijen" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold mb-1">Stok Awal</label>
+              <input id="rm-stock" type="number" step="0.5" min="0" required value="5" class="w-full px-3 py-2 rounded-xl text-xs font-mono input-editorial" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Satuan</label>
+              <input id="rm-unit" type="text" required value="kg" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Batas Min</label>
+              <input id="rm-min" type="number" step="0.5" min="0" required value="3" class="w-full px-3 py-2 rounded-xl text-xs font-mono input-editorial" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Simpan Bahan Baku</button>
+        </form>
+      `);
+    }
+
+    function saveNewRawMaterial(event) {
+      event.preventDefault();
+      state.rawMaterials.push({
+        id: 'RM-' + String(Date.now()).slice(-4),
+        name: (document.getElementById('rm-name')?.value || '').trim(),
+        stock: parseFloat(document.getElementById('rm-stock')?.value) || 0,
+        unit: (document.getElementById('rm-unit')?.value || 'pcs').trim(),
+        minStock: parseFloat(document.getElementById('rm-min')?.value) || 2
+      });
+      saveState(state, true);
+      closeModal();
+      showToast('Bahan baku baru ditambahkan!', 'success');
+      renderApp();
+    }
+
+    function deleteRawMaterial(id) {
+      state.rawMaterials = state.rawMaterials.filter(x => x.id !== id);
+      saveState(state, true);
+      renderApp();
+    }
+
+    function renderAdminFinishedGoods() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h1 class="font-editorial text-2xl font-extrabold">Manajemen Produk Jadi (Siap Jual)</h1>
+            <p class="text-xs text-muted">Tambah batch kukusan baru dengan cepat; stok berkurang otomatis saat pelanggan checkout.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.menus.map(m => `
+              <div class="p-4 rounded-2xl card-editorial flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm">${escapeHtml(m.name)}</div>
+                  <div class="text-[11px] font-mono ${m.stock <= 5 ? 'text-chili font-bold' : 'text-pandan font-bold'} mt-0.5">
+                    Tersedia: ${m.stock} porsi/paket
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="adjustFinishedStock('${escapeHtml(m.id)}', 10)" class="px-2.5 py-1.5 rounded-lg bg-bamboo border border-ink font-mono text-xs font-bold hover:bg-sand">+10</button>
+                  <button onclick="adjustFinishedStock('${escapeHtml(m.id)}', 25)" class="px-2.5 py-1.5 rounded-lg bg-pandan text-white border border-ink font-mono text-xs font-bold">+25</button>
+                  <button onclick="openSetStockModal('${escapeHtml(m.id)}')" class="px-2.5 py-1.5 rounded-lg bg-ink text-cream font-mono text-xs font-bold">Atur</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function adjustFinishedStock(menuId, delta) {
+      const m = state.menus.find(x => x.id === menuId);
+      if (!m) return;
+      m.stock = Math.max(0, (Number(m.stock) || 0) + delta);
+      saveState(state, true);
+      showToast(`Stok ${m.name} sekarang ${m.stock}.`, 'success');
+      renderApp();
+    }
+
+    function openSetStockModal(menuId) {
+      const m = state.menus.find(x => x.id === menuId);
+      if (!m) return;
+      openModal(`
+        <form onsubmit="applyCustomStock(event, '${escapeHtml(m.id)}')" class="p-6 space-y-4">
+          <h3 class="font-editorial text-xl font-bold">Atur Stok: ${escapeHtml(m.name)}</h3>
+          <input id="custom-stock-val" type="number" min="0" required value="${m.stock}" class="w-full px-3.5 py-2.5 rounded-xl font-mono font-bold text-sm input-editorial" />
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-bamboo btn-editorial text-xs font-bold">Batal</button>
+            <button type="submit" class="flex-1 py-2 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Simpan Stok</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function applyCustomStock(event, menuId) {
+      event.preventDefault();
+      const m = state.menus.find(x => x.id === menuId);
+      if (!m) return;
+      m.stock = Math.max(0, parseInt(document.getElementById('custom-stock-val')?.value, 10) || 0);
+      saveState(state, true);
+      closeModal();
+      showToast(`Stok ${m.name} diperbarui.`, 'success');
+      renderApp();
+    }
+
+    function setSalesPeriod(p) {
+      ui.salesPeriod = p;
+      renderApp();
+    }
+
+    function renderAdminSales() {
+      const now = new Date();
+      const validOrders = state.orders.filter(o => {
+        if (o.status === 'Ditolak') return false;
+        const d = new Date(o.createdAt);
+        const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+        if (ui.salesPeriod === 'Harian') return isToday(o.createdAt);
+        if (ui.salesPeriod === 'Mingguan') return diffDays <= 7;
+        return diffDays <= 30;
+      });
+
+      const totalRevenue = validOrders.reduce((s, o) => s + o.total, 0);
+      const avgOrder = validOrders.length > 0 ? Math.round(totalRevenue / validOrders.length) : 0;
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-2xl font-extrabold">Laporan Penjualan</h1>
+              <p class="text-xs text-muted">Pantau pendapatan harian, mingguan, dan bulanan UMKM.</p>
+            </div>
+            <div class="flex gap-1.5">
+              ${['Harian', 'Mingguan', 'Bulanan'].map(p => `
+                <button onclick="setSalesPeriod('${p}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-ink ${ui.salesPeriod === p ? 'bg-ink text-cream' : 'bg-cream text-ink hover:bg-sand'}">${p}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Total Pendapatan (${ui.salesPeriod})</div>
+              <div class="font-mono text-2xl font-extrabold text-chili mt-1">${formatRupiah(totalRevenue)}</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Jumlah Transaksi</div>
+              <div class="font-mono text-2xl font-extrabold text-ink mt-1">${validOrders.length} Pesanan</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Rata-Rata Transaksi</div>
+              <div class="font-mono text-2xl font-extrabold text-pandan mt-1">${formatRupiah(avgOrder)}</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl card-editorial overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-bamboo border-b border-ink text-[10px] font-mono uppercase">
+                  <tr>
+                    <th class="p-3.5">Tanggal</th>
+                    <th class="p-3.5">ID</th>
+                    <th class="p-3.5">Pelanggan</th>
+                    <th class="p-3.5">Layanan</th>
+                    <th class="p-3.5">Status</th>
+                    <th class="p-3.5 text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ink/15">
+                  ${validOrders.length === 0 ? `<tr><td colspan="6" class="p-6 text-center text-muted">Belum ada transaksi di periode ini.</td></tr>` : validOrders.map(o => `
+                    <tr>
+                      <td class="p-3.5 font-mono text-[11px]">${formatDateTime(o.createdAt)}</td>
+                      <td class="p-3.5 font-mono font-bold">#${escapeHtml(o.id)}</td>
+                      <td class="p-3.5 font-semibold">${escapeHtml(o.customerName)}</td>
+                      <td class="p-3.5">${escapeHtml(o.orderType)}</td>
+                      <td class="p-3.5">${getStatusBadge(o.status)}</td>
+                      <td class="p-3.5 text-right font-mono font-bold">${formatRupiah(o.total)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminFinance() {
+      const orderIncome = state.orders.filter(o => o.paymentStatus === 'Lunas' && o.status !== 'Ditolak').reduce((s, o) => s + o.total, 0);
+      const manualIncome = state.financeRecords.filter(f => f.type === 'Pemasukan').reduce((s, f) => s + f.amount, 0);
+      const totalIncome = orderIncome + manualIncome;
+      const totalExpense = state.financeRecords.filter(f => f.type === 'Pengeluaran').reduce((s, f) => s + f.amount, 0);
+      const netProfit = totalIncome - totalExpense;
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-2xl font-extrabold">Laporan Keuangan Sederhana</h1>
+              <p class="text-xs text-muted">Pemasukan otomatis dari pesanan Lunas ditambah catatan kas manual.</p>
+            </div>
+            <button onclick="openFinanceFormModal()" class="px-4 py-2.5 rounded-xl bg-ink text-cream btn-editorial text-xs font-bold">+ Catat Transaksi Kas</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Total Pemasukan</div>
+              <div class="font-mono text-2xl font-extrabold text-pandan mt-1">${formatRupiah(totalIncome)}</div>
+              <div class="text-[10px] font-mono text-muted mt-0.5">Order Lunas: ${formatRupiah(orderIncome)}</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Total Pengeluaran</div>
+              <div class="font-mono text-2xl font-extrabold text-chili mt-1">${formatRupiah(totalExpense)}</div>
+            </div>
+            <div class="p-4 rounded-2xl card-editorial">
+              <div class="text-xs text-muted font-bold">Keuntungan Bersih</div>
+              <div class="font-mono text-2xl font-extrabold ${netProfit >= 0 ? 'text-ink' : 'text-chili'} mt-1">${formatRupiah(netProfit)}</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl card-editorial overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-bamboo border-b border-ink text-[10px] font-mono uppercase">
+                  <tr>
+                    <th class="p-3.5">Tanggal</th>
+                    <th class="p-3.5">Jenis</th>
+                    <th class="p-3.5">Kategori</th>
+                    <th class="p-3.5">Keterangan</th>
+                    <th class="p-3.5 text-right">Nominal</th>
+                    <th class="p-3.5 text-right">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ink/15">
+                  ${state.financeRecords.map(f => `
+                    <tr>
+                      <td class="p-3.5 font-mono text-[11px]">${formatDateShort(f.date)}</td>
+                      <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${f.type === 'Pemasukan' ? 'bg-pandan/15 text-pandan' : 'bg-chili/15 text-chili'}">${escapeHtml(f.type)}</span></td>
+                      <td class="p-3.5 font-semibold">${escapeHtml(f.category)}</td>
+                      <td class="p-3.5 text-muted">${escapeHtml(f.description)}</td>
+                      <td class="p-3.5 text-right font-mono font-bold ${f.type === 'Pemasukan' ? 'text-pandan' : 'text-chili'}">${f.type === 'Pemasukan' ? '+' : '-'}${formatRupiah(f.amount)}</td>
+                      <td class="p-3.5 text-right"><button onclick="deleteFinanceRecord('${escapeHtml(f.id)}')" class="text-chili font-bold">✕</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openFinanceFormModal() {
+      openModal(`
+        <form onsubmit="saveFinanceRecord(event)" class="p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold">Catat Pemasukan / Pengeluaran</h3>
+            <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Jenis</label>
+              <select id="fin-type" class="w-full px-3 py-2 rounded-xl text-xs input-editorial">
+                <option value="Pengeluaran">Pengeluaran</option>
+                <option value="Pemasukan">Pemasukan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nominal (Rp)</label>
+              <input id="fin-amount" type="number" min="100" required placeholder="50000" class="w-full px-3 py-2 rounded-xl text-xs font-mono input-editorial" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Kategori</label>
+            <input id="fin-cat" type="text" required placeholder="Bahan Baku / Gas / Catering" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Keterangan</label>
+            <input id="fin-desc" type="text" required placeholder="Rincian transaksi..." class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Simpan Catatan Kas</button>
+        </form>
+      `);
+    }
+
+    function saveFinanceRecord(event) {
+      event.preventDefault();
+      state.financeRecords.unshift({
+        id: 'FIN-' + String(Date.now()).slice(-4),
+        type: document.getElementById('fin-type')?.value || 'Pengeluaran',
+        amount: Math.max(0, parseInt(document.getElementById('fin-amount')?.value, 10) || 0),
+        category: (document.getElementById('fin-cat')?.value || 'Operasional').trim(),
+        description: (document.getElementById('fin-desc')?.value || '').trim(),
+        date: new Date().toISOString()
+      });
+      saveState(state, true);
+      closeModal();
+      showToast('Catatan keuangan berhasil disimpan.', 'success');
+      renderApp();
+    }
+
+    function deleteFinanceRecord(id) {
+      state.financeRecords = state.financeRecords.filter(x => x.id !== id);
+      saveState(state, true);
+      renderApp();
+    }
+
+    function renderAdminPromos() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-editorial text-2xl font-extrabold">Manajemen Promo &amp; Voucher</h1>
+              <p class="text-xs text-muted">Buat kode diskon umum maupun khusus mahasiswa yang langsung aktif di keranjang.</p>
+            </div>
+            <button onclick="openPromoFormModal()" class="px-4 py-2.5 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">+ Buat Promo Baru</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.promos.map(p => `
+              <div class="p-5 rounded-2xl card-editorial space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-steamer/30 border border-ink font-mono text-xs font-bold">${escapeHtml(p.code)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="togglePromoActive('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border border-ink ${p.active ? 'bg-pandan text-white' : 'bg-bamboo text-muted'}">
+                      ${p.active ? 'AKTIF' : 'NONAKTIF'}
+                    </button>
+                    <button onclick="deletePromo('${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg border border-chili/40 text-chili text-xs hover:bg-chili hover:text-white">✕</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="font-bold text-sm">${escapeHtml(p.name)}</div>
+                  <div class="text-xs text-muted mt-0.5">${escapeHtml(p.description)}</div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-ink/15 text-xs">
+                  <span class="font-mono font-bold text-chili">${p.type === 'percent' ? `Diskon ${p.value}%` : `Potongan ${formatRupiah(p.value)}`}</span>
+                  <span class="font-mono text-[10px] text-muted">${p.studentOnly ? '🎓 Khusus Mahasiswa' : 'Semua Pelanggan'}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openPromoFormModal() {
+      openModal(`
+        <form onsubmit="savePromoForm(event)" class="p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-xl font-bold">Buat Voucher Promo Baru</h3>
+            <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Kode Voucher</label>
+              <input id="pr-code" type="text" required placeholder="DIMSUM20" class="w-full px-3 py-2 rounded-xl text-xs font-mono uppercase input-editorial" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Tipe Diskon</label>
+              <select id="pr-type" class="w-full px-3 py-2 rounded-xl text-xs input-editorial">
+                <option value="percent">Persen (%)</option>
+                <option value="fixed">Nominal (Rp)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Nama Promo</label>
+              <input id="pr-name" type="text" required placeholder="Promo Akhir Pekan" class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nilai Diskon</label>
+              <input id="pr-val" type="number" min="1" required placeholder="15 atau 5000" class="w-full px-3 py-2 rounded-xl text-xs font-mono input-editorial" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Deskripsi</label>
+            <input id="pr-desc" type="text" required placeholder="Syarat & keterangan singkat promo..." class="w-full px-3 py-2 rounded-xl text-xs input-editorial" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold">
+            <input id="pr-student" type="checkbox" class="accent-pandan" />
+            <span>Khusus Akun Mahasiswa Terverifikasi</span>
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-pandan text-white btn-editorial text-xs font-bold">Simpan &amp; Aktifkan Promo</button>
+        </form>
+      `);
+    }
+
+    function savePromoForm(event) {
+      event.preventDefault();
+      const code = (document.getElementById('pr-code')?.value || '').trim().toUpperCase();
+      if (!code || state.promos.some(p => p.code.toUpperCase() === code)) {
+        showToast('Kode voucher sudah digunakan atau kosong.', 'error');
+        return;
+      }
+      state.promos.unshift({
+        id: 'PRM-' + String(Date.now()).slice(-4),
+        code,
+        name: (document.getElementById('pr-name')?.value || '').trim(),
+        type: document.getElementById('pr-type')?.value || 'percent',
+        value: Math.max(1, parseInt(document.getElementById('pr-val')?.value, 10) || 10),
+        description: (document.getElementById('pr-desc')?.value || '').trim(),
+        studentOnly: Boolean(document.getElementById('pr-student')?.checked),
+        active: true
+      });
+      saveState(state, true);
+      closeModal();
+      showToast(`Voucher ${code} berhasil dibuat!`, 'success');
+      renderApp();
+    }
+
+    function togglePromoActive(id) {
+      const p = state.promos.find(x => x.id === id);
+      if (!p) return;
+      p.active = !p.active;
+      saveState(state, true);
+      renderApp();
+    }
+
+    function deletePromo(id) {
+      state.promos = state.promos.filter(x => x.id !== id);
+      saveState(state, true);
+      renderApp();
+    }
+
+    function renderAdminCustomers() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h1 class="font-editorial text-2xl font-extrabold">Data Pelanggan</h1>
+            <p class="text-xs text-muted">Daftar akun pelanggan terdaftar beserta status mahasiswa dan total transaksi.</p>
+          </div>
+          <div class="rounded-2xl card-editorial overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-bamboo border-b border-ink text-[10px] font-mono uppercase">
+                  <tr>
+                    <th class="p-3.5">Pelanggan</th>
+                    <th class="p-3.5">Kontak</th>
+                    <th class="p-3.5">Status</th>
+                    <th class="p-3.5">Pesanan</th>
+                    <th class="p-3.5 text-right">Total Belanja</th>
+                    <th class="p-3.5 text-right">Riwayat</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ink/15">
+                  ${state.customers.map(c => {
+                    const cOrders = state.orders.filter(o => o.customerId === c.id && o.status !== 'Ditolak');
+                    const spent = cOrders.reduce((s, o) => s + o.total, 0);
+                    return `
+                      <tr>
+                        <td class="p-3.5 font-bold">${escapeHtml(c.name)}</td>
+                        <td class="p-3.5">
+                          <div>${escapeHtml(c.email)}</div>
+                          <div class="text-[10px] font-mono text-muted">${escapeHtml(c.phone)}</div>
+                        </td>
+                        <td class="p-3.5">
+                          ${c.isStudent ? `<span class="px-2 py-0.5 rounded-full bg-pandan/15 text-pandan text-[10px] font-mono font-bold">🎓 ${escapeHtml(c.campus || 'Mahasiswa')}</span>` : `<span class="text-[11px] text-muted">Reguler</span>`}
+                        </td>
+                        <td class="p-3.5 font-mono font-bold">${cOrders.length}x</td>
+                        <td class="p-3.5 text-right font-mono font-bold">${formatRupiah(spent)}</td>
+                        <td class="p-3.5 text-right">
+                          <button onclick="openCustomerHistoryModal('${escapeHtml(c.id)}')" class="px-2.5 py-1 rounded-lg bg-bamboo border border-ink font-bold text-[11px] hover:bg-sand">Detail</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openCustomerHistoryModal(customerId) {
+      const c = state.customers.find(x => x.id === customerId);
+      if (!c) return;
+      const cOrders = state.orders.filter(o => o.customerId === c.id);
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-editorial text-xl font-bold">${escapeHtml(c.name)}</h3>
+              <p class="text-xs text-muted">${escapeHtml(c.email)} • ${escapeHtml(c.phone)}</p>
+              ${c.isStudent ? `<div class="text-[11px] font-mono text-pandan font-bold mt-1">🎓 ${escapeHtml(c.campus)} (NIM: ${escapeHtml(c.nim)})</div>` : ''}
+            </div>
+            <button onclick="closeModal()" class="px-2.5 py-1 rounded-lg border border-ink text-xs font-bold">✕</button>
+          </div>
+          <div class="space-y-2 max-h-72 overflow-y-auto">
+            ${cOrders.length === 0 ? `<div class="p-4 rounded-xl bg-bamboo text-xs text-muted text-center">Belum pernah melakukan pemesanan.</div>` : cOrders.map(o => `
+              <div class="p-3 rounded-xl bg-bamboo border border-ink/20 text-xs flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-mono font-bold">#${escapeHtml(o.id)} • ${formatDateShort(o.createdAt)}</div>
+                  <div class="text-[11px] text-muted">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-mono font-bold text-chili">${formatRupiah(o.total)}</div>
+                  <div class="mt-0.5">${getStatusBadge(o.status)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function exportDataJSON() {
+      const payload = extractSharedPayload(state);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kukus-co-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup data JSON berhasil diunduh.', 'success');
+    }
+
+    function confirmResetDemo() {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-editorial text-xl font-bold text-chili">Reset Seluruh Data Demo?</h3>
+          <p class="text-xs text-muted leading-relaxed">
+            Tindakan ini akan mengembalikan seluruh data menu, pesanan, stok, dan keuangan ke data contoh awal serta menyinkronkannya ke Firebase RTDB.
+          </p>
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-bamboo btn-editorial text-xs font-bold">Batal</button>
+            <button onclick="executeResetDemo()" class="flex-1 py-2.5 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">Ya, Reset Data</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetDemo() {
+      const currentSession = { ...state.session };
+      state = createSeedData();
+      state.session = currentSession;
+      saveState(state, true, true);
+      closeModal();
+      showToast('Data demo berhasil dikembalikan & disinkronkan!', 'success');
+      renderApp();
+    }
+
+    /* =========================================================================
+     * 7. RENDER HEADER, SUBNAV & MAIN APPLICATION ROUTER
+     * ========================================================================= */
+    function renderHeaderControls() {
+      const accountEl = document.getElementById('header-account-controls');
+      const subnavEl = document.getElementById('customer-subnav');
+      const subnavLinks = document.getElementById('customer-subnav-links');
+      if (!accountEl || !subnavEl || !subnavLinks) return;
+
+      const user = getCurrentUser();
+      if (!user) {
+        accountEl.innerHTML = '';
+        subnavEl.classList.add('hidden');
+        return;
+      }
+
+      if (state.session.role === 'customer') {
+        const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+        const activeOrdersCount = state.orders.filter(o => o.customerId === user.id && !['Selesai', 'Ditolak'].includes(o.status)).length;
+
+        accountEl.innerHTML = `
+          <button onclick="setCustomerTab('cart')" class="px-3 py-1.5 rounded-xl bg-cream btn-editorial text-xs font-bold flex items-center gap-1.5">
+            <span>🧺</span>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-chili text-white font-mono text-[10px]">${cartCount}</span>
+          </button>
+          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-bamboo border border-ink text-xs font-bold">
+            <span>${user.isStudent ? '🎓' : '👤'}</span>
+            <span class="max-w-[120px] truncate">${escapeHtml(user.name)}</span>
+          </div>
+          <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl bg-ink text-cream btn-editorial text-xs font-bold">
+            Keluar
+          </button>
+        `;
+
+        const tabs = [
+          { id: 'home', label: '🏠 Beranda' },
+          { id: 'catalog', label: '🥟 Katalog Dimsum' },
+          { id: 'cart', label: `🧺 Keranjang & Checkout`, badge: cartCount },
+          { id: 'orders', label: '📦 Status & Riwayat Pesanan', badge: activeOrdersCount }
+        ];
+        subnavLinks.innerHTML = tabs.map(t => `
+          <button onclick="setCustomerTab('${t.id}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${ui.customerTab === t.id ? 'bg-cream border-1.5 border-ink shadow-[2px_2px_0px_#1F1A17]' : 'text-ink/80 hover:bg-sand'}">
+            <span>${t.label}</span>
+            ${t.badge ? `<span class="px-1.5 py-0.5 rounded-full bg-steamer text-ink font-mono text-[10px] font-bold">${t.badge}</span>` : ''}
+          </button>
+        `).join('');
+        subnavEl.classList.remove('hidden');
+      } else {
+        // Role Admin
+        accountEl.innerHTML = `
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink text-cream border border-ink text-xs font-bold">
+            <span>🛡️</span>
+            <span>Admin UMKM</span>
+          </div>
+          <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl bg-chili text-white btn-editorial text-xs font-bold">
+            Keluar
+          </button>
+        `;
+        subnavEl.classList.add('hidden');
+      }
+    }
+
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      renderHeaderControls();
+
+      const user = getCurrentUser();
+      if (!user) {
+        root.innerHTML = renderAuthView();
+        return;
+      }
+
+      if (state.session.role === 'admin') {
+        root.innerHTML = renderAdminLayout();
+        return;
+      }
+
+      switch (ui.customerTab) {
+        case 'catalog': root.innerHTML = renderCustomerCatalog(); break;
+        case 'cart': root.innerHTML = renderCustomerCart(); break;
+        case 'orders': root.innerHTML = renderCustomerOrders(); break;
+        default: root.innerHTML = renderCustomerHome();
+      }
+    }
+
+    // Bootstrap aplikasi saat DOM siap & jalankan sinkronisasi Firebase RTDB
+    function bootstrapApp() {
+      renderApp();
+      initFirebaseCloudSync();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
